@@ -222,3 +222,30 @@ body.pano-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce) {
   .pano-forward-inset {transition:none}
 }
+
+/* Transparent viewer chrome; keep toolbars outside the image so they do not cover it. */
+.pano-modal { background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.pano-modal-shell { background:transparent; border:0; box-shadow:none; }
+.pano-modal-shell::backdrop { background:transparent; }
+.pano-modal-stage, #panoSource, #panoErpCanvas { background:transparent; }
+.pano-modal-head, .pano-modal-controls, .pano-modal-footer {
+  background:transparent; border:0;
+}
+.pano-modal-head h2, .pano-modal-head p, .pano-modal-footer, .pano-time,
+.pano-modal-domain, .pano-orientation, .pano-forward-header, .pano-forward-footer {
+  color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.8);
+}
+.pano-orientation span, .modal-circle, .modal-circle:hover,
+.pano-mode, .pano-toggle, .pano-reset, .pano-action-play {
+  background:transparent; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.8);
+}
+.pano-mode.is-active { background:transparent; color:#c6f79f; border-color:#c6f79f; }
+.pano-forward-inset, .pano-forward-inset:hover, .pano-forward-inset:focus-visible {
+  background:transparent; box-shadow:none;
+}
+.pano-forward-header, .pano-forward-footer { background:transparent; }
+.pano-drag-hint {
+  background:transparent; border:0; box-shadow:none;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  text-shadow:0 1px 3px rgba(0,0,0,.8);
+}

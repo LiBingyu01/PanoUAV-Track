@@ -117,8 +117,8 @@
       if(frontStatus)frontStatus.hidden=false;
     }
   }
-  const erpCtx=erp.getContext('2d',{alpha:false});
-  const cpuCtx=cpu.getContext('2d',{alpha:false});
+  const erpCtx=erp.getContext('2d',{alpha:true});
+  const cpuCtx=cpu.getContext('2d',{alpha:true});
   const offscreen=document.createElement('canvas'), offctx=offscreen.getContext('2d',{willReadFrequently:true});
   let cpuOut=null;
   const isOffline = location.protocol === 'file:';
@@ -262,7 +262,7 @@
     const w=erp.width,h=erp.height,iw=image.naturalWidth,ih=image.naturalHeight;
     const scale=Math.min(w/iw,h/ih),rw=iw*scale,rh=ih*scale;
     const ox=(w-rw)/2,oy=(h-rh)/2;
-    erpCtx.fillStyle='#061018';erpCtx.fillRect(0,0,w,h);
+    erpCtx.clearRect(0,0,w,h);
     erpCtx.drawImage(image,ox,oy,rw,rh);
     const bw=annotations?.width||clip.width,bh=annotations?.height||clip.height;
     const sx=rw/bw,sy=rh/bh;
@@ -285,7 +285,7 @@
   function setupWebGL(){
     glInitialized=true;
     try{
-      gl=gpu.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+      gl=gpu.getContext('webgl',{alpha:true,antialias:false,powerPreference:'high-performance'});
       if(!gl)throw Error('No WebGL context');
       const vertex=`attribute vec2 position; varying vec2 uv; void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
       const fragment=`precision highp float;
@@ -302,7 +302,7 @@
           else{
             vec2 p=s*vec2(ratio,1.0)*0.85;
             float r2=dot(p,p);
-            if(r2>1.0){gl_FragColor=vec4(0.02,0.035,0.05,1.0);return;}
+            if(r2>1.0){gl_FragColor=vec4(0.0);return;}
             float depth=sqrt(1.0-r2);
             ray=normalize(p.x*right+p.y*up+depth*forward);
             shade=0.75+0.25*depth;
@@ -380,7 +380,7 @@
         const vx=2*(x+0.5)/width-1;let a,b,z,x0,y0,z0,shade=1;
         if(mode==='globe'){
           a=vx*ratio*.85;b=vy*.85;const r2=a*a+b*b;
-          if(r2>1){const d=4*(y*width+x);out[d]=6;out[d+1]=10;out[d+2]=15;out[d+3]=255;continue;}
+          if(r2>1){const d=4*(y*width+x);out[d]=0;out[d+1]=0;out[d+2]=0;out[d+3]=0;continue;}
           z=Math.sqrt(1-r2);shade=.75+.25*z;
           x0=f0*z+r0*a+u0*b;y0=f1*z+r1*a+u1*b;z0=f2*z+u2*b;
         }else{
