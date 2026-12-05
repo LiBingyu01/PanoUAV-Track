@@ -1,4 +1,4 @@
-/* PanoUAV-Track image-sequence 360° viewer. No MP4 decoding or video texture needed. */
+/* PanoUAV-Track 360° video viewer with image-sequence fallback. */
 (() => {
   'use strict';
   const $ = (s, r=document) => r.querySelector(s);
@@ -6,6 +6,8 @@
   const modal=$('#panoModal'), stage=$('#panoModalStage');
   const gpu=$('#panoCanvas'), cpu=$('#panoCpuCanvas'), erp=$('#panoErpCanvas');
   if(!modal||!gpu||!cpu||!erp)return;
+  const video=$('#panoSource');
+  let usingVideo=false, frameCallback=null;
   const RAD=Math.PI/180, TAU=2*Math.PI, MAX_BOXES=12;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const formatted=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
@@ -30,7 +32,6 @@
   let raf=0, generation=0, sourceError='', prevFocus=null;
   let images=new Map(), loading=new Map(), renderer='webgl',lastGpuImage=null,lastCpuImage=null;
   let gl=null, shader=null, uniforms={}, texture=null, glInitialized=false, cpuStamp=0;
-  // The forward camera uses the same original JPG, with no MP4 video texture.
   // ERP center longitude (u=0.5) is treated as the nominal camera-forward direction.
   const frontCanvas=$('#panoForwardCanvas');
   const frontCtx=frontCanvas?.getContext('2d',{alpha:false});
@@ -43,7 +44,7 @@
     if(!frontCtx || !image || mode!=='erp' || !opened || frontFailed)return;
     try{
       // Size of 320x180 is sufficient for a small inset, avoiding main-view FPS regressions.
-      const w=320,h=180,sw=1024,sh=Math.round(sw*image.naturalHeight/image.naturalWidth);
+      const w=320,h=180,sw=1024,sh=Math.round(sw*(image.videoHeight||image.naturalHeight)/(image.videoWidth||image.naturalWidth));
       if(frontCanvas.width!==w||frontCanvas.height!==h){frontCanvas.width=w;frontCanvas.height=h;frontOutput=null;}
       if(frontSource.width!==sw || frontSource.height!==sh){frontSource.width=sw;frontSource.height=sh;lastFrontImage=null;}
       if(lastFrontImage!==image){
@@ -141,8 +142,8 @@
   }
   function setCanvasSize(c,maxW=1600,maxH=1000){
     const rect=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
-    const w=Math.min(maxW,Math.max(1,Math.round(rect.width*dpr)));
-    const h=Math.min(maxH,Math.max(1,Math.round(rect.height*dpr)));
+    const scale=Math.min(dpr,maxW/Math.max(1,rect.width),maxH/Math.max(1,rect.height));
+    const w=Math.max(1,Math.round(rect.width*scale)),h=Math.max(1,Math.round(rect.height*scale));
     if(c.width!==w||c.height!==h){c.width=w;c.height=h;return true;}
     return false;
   }
@@ -206,7 +207,7 @@
       document.head.appendChild(element);
     });
   }
-  function requestFrame(index,gen,prefetch=false){
+  function requestFrame(index,gen){
     if(!clip||gen!==generation||index<0||index>=clip.files.length)return;
     if(images.has(index)||loading.has(index)||loading.size>=5)return;
     const source=new Image();
@@ -218,7 +219,8 @@
       loading.delete(index);
       images.set(index,source);keepCache();
       if(index===desired){shown=index;image=source;render(true);syncControls();}
-      if(!prefetch)prefetchNearby(gen);
+      if(!images.has(desired))requestFrame(desired,gen);
+      prefetchNearby(gen);
     };
     source.onerror=()=>{
       if(gen!==generation)return;
@@ -226,13 +228,13 @@
       if(index===desired)message(`无法读取 JPG 帧：${clip.files[index]}。检查 offline-frames 文件，或重新运行 build_offline_site.py。`);
     };
     if(isOffline){
-      loadOfflinePayload(index).then(src=>{if(gen===generation)source.src=src;else loading.delete(index);})
-        .catch(e=>{loading.delete(index);if(gen===generation&&index===desired)message(e.message);});
+      loadOfflinePayload(index).then(src=>{if(gen===generation)source.src=src;})
+        .catch(e=>{if(gen!==generation)return;loading.delete(index);if(index===desired)message(e.message);});
     }else source.src=frameUrl(index);
   }
   function prefetchNearby(gen){
     if(!clip)return;
-    for(let i=1;i<=3;i++)requestFrame((desired+i)%clip.files.length,gen,true);
+    for(let i=1;i<=5;i++)requestFrame((desired+i)%clip.files.length,gen);
   }
   function useFrame(index){
     if(!clip)return;
@@ -259,7 +261,7 @@
   function drawERP(){
     if(!image||!erpCtx)return;
     setCanvasSize(erp,1920,1080);
-    const w=erp.width,h=erp.height,iw=image.naturalWidth,ih=image.naturalHeight;
+    const w=erp.width,h=erp.height,iw=(image.videoWidth||image.naturalWidth),ih=(image.videoHeight||image.naturalHeight);
     const scale=Math.min(w/iw,h/ih),rw=iw*scale,rh=ih*scale;
     const ox=(w-rw)/2,oy=(h-rh)/2;
     erpCtx.clearRect(0,0,w,h);
@@ -300,7 +302,7 @@
           vec3 ray;float shade=1.0;
           if(projection<0.5){ray=normalize(forward+s.x*ratio*tanFov*right+s.y*tanFov*up);}
           else{
-            vec2 p=s*vec2(ratio,1.0)*0.85;
+            vec2 p=s*vec2(ratio,1.0)/(0.92*min(ratio,1.0));
             float r2=dot(p,p);
             if(r2>1.0){gl_FragColor=vec4(0.0);return;}
             float depth=sqrt(1.0-r2);
@@ -346,7 +348,7 @@
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
     if(lastGpuImage!==image){
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-      const error=gl.getError();if(error!==gl.NO_ERROR)throw Error(`JPEG texture upload GL error ${error}`);
+      const error=gl.getError();if(error!==gl.NO_ERROR)throw Error(`Panorama texture upload GL error ${error}`);
       lastGpuImage=image;
     }
     gl.uniform1f(uniforms.yaw,yaw*RAD);gl.uniform1f(uniforms.pitch,pitch*RAD);
@@ -362,7 +364,7 @@
   }
   function drawCPU(){
     if(!offctx||!cpuCtx)throw Error('Canvas2D unavailable');
-    const srcWidth=Math.min(image.naturalWidth,1024),srcHeight=Math.round(srcWidth*image.naturalHeight/image.naturalWidth);
+    const srcWidth=Math.min((image.videoWidth||image.naturalWidth),1024),srcHeight=Math.round(srcWidth*(image.videoHeight||image.naturalHeight)/(image.videoWidth||image.naturalWidth));
     if(offscreen.width!==srcWidth||offscreen.height!==srcHeight){offscreen.width=srcWidth;offscreen.height=srcHeight;}
     if(lastCpuImage!==image){offctx.drawImage(image,0,0,srcWidth,srcHeight);lastCpuImage=image;}
     const src=offctx.getImageData(0,0,srcWidth,srcHeight),pixels=src.data;
@@ -371,6 +373,7 @@
     if(cpu.width!==width||cpu.height!==height){cpu.width=width;cpu.height=height;cpuOut=null;}
     if(!cpuOut)cpuOut=cpuCtx.createImageData(width,height);
     const out=cpuOut.data,ratio=rect.width/Math.max(1,rect.height),f=Math.tan(fov*RAD/2);
+    const sphereRadius=.92*Math.min(ratio,1);
     const yy=yaw*RAD,pp=pitch*RAD,cy=Math.cos(yy),sy=Math.sin(yy),cp=Math.cos(pp),sp=Math.sin(pp);
     const f0=cp*cy,f1=cp*sy,f2=sp,r0=-sy,r1=cy,u0=-sp*cy,u1=-sp*sy,u2=cp;
     const boxes=gtForImage(),bw=annotations?.width||clip.width,bh=annotations?.height||clip.height;
@@ -379,7 +382,7 @@
       for(let x=0;x<width;x++){
         const vx=2*(x+0.5)/width-1;let a,b,z,x0,y0,z0,shade=1;
         if(mode==='globe'){
-          a=vx*ratio*.85;b=vy*.85;const r2=a*a+b*b;
+          a=vx*ratio/sphereRadius;b=vy/sphereRadius;const r2=a*a+b*b;
           if(r2>1){const d=4*(y*width+x);out[d]=0;out[d+1]=0;out[d+2]=0;out[d+3]=0;continue;}
           z=Math.sqrt(1-r2);shade=.75+.25*z;
           x0=f0*z+r0*a+u0*b;y0=f1*z+r1*a+u1*b;z0=f2*z+u2*b;
@@ -419,6 +422,7 @@
       }
       stageVisibility();message('');
     }catch(e){
+      if(usingVideo){startFrames();return;}
       console.error('JPG spherical viewer failed:',e);
       renderer='unavailable';stageVisibility();
       message(`无法读取 JPG 像素：${e.message}。请检查离线 JPG 帧包装文件。若尚未生成，请运行一次 build_offline_site.py。`);
@@ -429,25 +433,99 @@
     $('#panoPitch').textContent=`EL ${pitch>=0?'+':''}${Math.round(pitch)}°`;
     $('#panoFov').textContent=`FOV ${Math.round(fov)}°`;
     $('#panoPlay').textContent=playing?'Ⅱ':'▶';
+    $('#panoPlay').setAttribute('aria-label',playing?'Pause':'Play');
     const fps=clip?.fps||10,total=clip?.files.length||0;
     $('#panoTime').textContent=`${formatted(timeMs/1000)} / ${formatted(total/fps)}`;
     if(!$('#panoSeek').matches(':active')&&total>0)$('#panoSeek').value=String(Math.round(timeMs/(total/fps*1000)*1000));
-    $('#panoFrame').textContent=`FRAME ${String(shown+1).padStart(3,'0')} / ${String(total||0).padStart(3,'0')} · JPG`;
+    $('#panoFrame').textContent=`FRAME ${String(shown+1).padStart(3,'0')} / ${String(total||0).padStart(3,'0')} · ${usingVideo?'MP4':'JPG'}`;
   }
   function tick(stamp){
     if(!opened)return;
     const elapsed=lastTick===null?0:clamp(stamp-lastTick,0,180);lastTick=stamp;
-    if(playing&&clip?.files.length){
+    if(usingVideo){
+      if(!video.requestVideoFrameCallback)presentVideoFrame(video.currentTime);
+    }else if(playing&&clip?.files.length&&shown===desired){
       const duration=clip.files.length/clip.fps*1000;
       timeMs=(timeMs+elapsed)%duration;
       const next=Math.min(clip.files.length-1,Math.floor(timeMs/1000*clip.fps));
-      if(next!==desired)useFrame(next);
-      syncControls();
+      if(next!==desired){useFrame(next);syncControls();}
     }
     raf=requestAnimationFrame(tick);
   }
+  function stopSource(){
+    cancelAnimationFrame(raf);
+    if(frameCallback!==null)video.cancelVideoFrameCallback(frameCallback);
+    frameCallback=null;
+    video.onloadeddata=video.onerror=video.onseeked=null;
+    usingVideo=false;
+    if(video.hasAttribute('src')){
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+  function startFrames(){
+    stopSource();
+    lastTick=null;
+    image=null;
+    shown=-1;
+    useFrame(clamp(Math.floor(timeMs*clip.fps/1000),0,clip.files.length-1));
+    raf=requestAnimationFrame(tick);
+    syncControls();
+  }
+  function presentVideoFrame(seconds){
+    if(!usingVideo||video.readyState<2||video.seeking)return;
+    const index=clamp(Math.floor(seconds*clip.fps+1e-5),0,clip.files.length-1);
+    if(image===video&&index===shown)return;
+    timeMs=seconds*1000;
+    desired=shown=index;
+    image=video;
+    // A video element keeps its identity when the decoded pixels change.
+    lastGpuImage=lastCpuImage=lastFrontImage=null;
+    render(true);
+    syncControls();
+  }
+  function playVideo(){
+    const gen=generation;
+    video.play().catch(error=>{
+      if(!usingVideo||gen!==generation||error.name==='AbortError')return;
+      if(error.name==='NotAllowedError'){playing=false;syncControls();}
+      else startFrames();
+    });
+  }
+  function togglePlayback(){
+    if(!clip)return;
+    playing=!playing;
+    lastTick=null;
+    if(usingVideo){
+      if(playing)playVideo();
+      else video.pause();
+    }
+    syncControls();
+  }
+  function startVideo(url){
+    usingVideo=true;
+    video.loop=true;
+    video.muted=true;
+    video.onerror=startFrames;
+    video.onseeked=()=>presentVideoFrame(video.currentTime);
+    video.onloadeddata=()=>presentVideoFrame(video.currentTime);
+    video.src=url;
+    if(video.requestVideoFrameCallback){
+      const onFrame=(_,metadata)=>{
+        if(!usingVideo)return;
+        presentVideoFrame(metadata.mediaTime);
+        if(usingVideo)frameCallback=video.requestVideoFrameCallback(onFrame);
+      };
+      frameCallback=video.requestVideoFrameCallback(onFrame);
+    }else{
+      raf=requestAnimationFrame(tick);
+    }
+    playVideo();
+  }
   async function open(entry){
     if(!entry)return;
+    stopSource();
     prevFocus=document.activeElement;
     const gen=++generation;
     categoryEntry=entry;clip=null;annotations=null;bboxByFrame=new Map();
@@ -457,11 +535,11 @@
     $('#panoBoxes').disabled=true;$('#panoBoxes').setAttribute('aria-pressed','true');
     $('#panoModalTitle').textContent=entry.name;
     $('#panoModalDomain').textContent=({light:'DAYLIGHT',night:'NIGHTTIME',simulation:'SIMULATION'})[entry.category]||'ERP';
-    $('#panoModalSub').textContent='JPG frames · 360° spherical viewer · drag to rotate';
+    $('#panoModalSub').textContent='360° spherical viewer · drag to rotate';
     modal.setAttribute('aria-hidden','false');document.body.classList.add('pano-modal-open');
-    opened=true;setMode('immersive');message('正在读取 JPG 帧索引…');
+    opened=true;setMode('immersive');message('正在载入全景视频…');
     stageVisibility();window.dispatchEvent(new Event('pano:open'));
-    $('#panoClose').focus();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+    $('#panoClose').focus();syncControls();
     try{
       const manifest=await manifestPromise;
       if(!opened||gen!==generation)return;
@@ -470,7 +548,11 @@
         throw Error(`索引中没有 ${entry.id}。请确认此序列在 assets/gallery/demo/sequences/，然后运行 python build_offline_site.py`);
       clip=match;
       loadAnnotations(match,gen);
-      playing=true;useFrame(0);syncControls();
+      playing=true;
+      const url=entry.preferredVideoSrc||entry.video;
+      if(!isOffline&&url&&video.canPlayType('video/mp4'))startVideo(url);
+      else startFrames();
+      syncControls();
     }catch(e){
       if(gen!==generation)return;
       playing=false;message(`无法载入图片序列：${e.message}`);console.error('Pano frame viewer:',e);
@@ -479,6 +561,7 @@
   function close(){
     if(!opened)return;
     hideDragHint();
+    stopSource();
     generation++;opened=false;playing=false;clip=null;images.clear();loading.clear();image=null;shown=-1;
     cancelAnimationFrame(raf);modal.setAttribute('aria-hidden','true');document.body.classList.remove('pano-modal-open');
     message('');window.dispatchEvent(new Event('pano:close'));
@@ -488,10 +571,11 @@
     if(!clip)return;
     const duration=clip.files.length/clip.fps*1000;
     timeMs=clamp(Number(value)/1000*duration,0,duration-1000/clip.fps);
+    if(usingVideo){video.currentTime=timeMs/1000;syncControls();return;}
     lastTick=null;useFrame(Math.min(clip.files.length-1,Math.floor(timeMs/1000*clip.fps)));
     syncControls();
   }
-  window.Pano360={open,close,debug:()=>({renderer,mode,frameSource:'jpg',clip:clip?.name,shownFrame:shown+1,desiredFrame:desired+1,cache:images.size,waiting:loading.size,error:sourceError,origin:location.origin,isOffline})};
+  window.Pano360={open,close,debug:()=>({renderer,mode,frameSource:usingVideo?'mp4':'jpg',clip:clip?.name,shownFrame:shown+1,desiredFrame:desired+1,cache:images.size,waiting:loading.size,error:sourceError,origin:location.origin,isOffline})};
   $('#panoForwardInset')?.addEventListener('click',()=>{
     if(!opened || mode!=='erp')return;
     // The main Immersive viewer uses vertical FOV; convert our inset's
@@ -502,7 +586,7 @@
   });
   $('#panoClose').addEventListener('click',close);
   modal.addEventListener('pointerdown',e=>{if(e.target===modal)close();});
-  $('#panoPlay').addEventListener('click',()=>{if(!clip)return;playing=!playing;lastTick=null;syncControls();});
+  $('#panoPlay').addEventListener('click',togglePlayback);
   $('#panoSeek').addEventListener('input',e=>seek(e.target.value));
   $('#panoBoxes').addEventListener('click',e=>{showGT=!showGT;e.currentTarget.setAttribute('aria-pressed',String(showGT));render(true);});
   $('#panoReset').addEventListener('click',()=>{yaw=0;pitch=0;fov=90;render(true);syncControls();});
@@ -529,7 +613,7 @@
     if(!opened)return;
     if(e.key==='Escape'){close();return;}
     if(e.code==='Space'&&!['BUTTON','INPUT'].includes(document.activeElement?.tagName)){
-      e.preventDefault();playing=!playing;lastTick=null;syncControls();
+      e.preventDefault();togglePlayback();
     }
     if(e.key==='ArrowLeft'&&document.activeElement?.tagName!=='INPUT'){yaw-=6;render(true);syncControls();}
     if(e.key==='ArrowRight'&&document.activeElement?.tagName!=='INPUT'){yaw+=6;render(true);syncControls();}

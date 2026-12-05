@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="PanoUAV-Track — Full-Spherical UAV Visual Tracking in the Wild. A full-viewport video wall featuring 27 visible panoramic UAV sequences across daylight, nighttime and simulation.">
   <title>PanoUAV-Track — Full-Spherical UAV Visual Tracking</title>
-  <link rel="stylesheet" href="styles.css?v=transparent-20261123">
+  <link rel="stylesheet" href="styles.css?v=viewer-20261205">
 </head>
 <body>
   <main>
@@ -66,7 +66,7 @@
     <footer class="footer">PanoUAV-Track · Full-Spherical UAV Visual Tracking</footer>
   </main>
 
-  <!-- Offline 360 viewer: generated data-URL JPG frames + exact ground-truth boxes. -->
+  <!-- 360° viewer with synchronized ground-truth boxes. -->
   <div class="pano-modal" id="panoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="panoModalTitle">
     <div class="pano-modal-shell">
       <header class="pano-modal-head">
@@ -76,7 +76,7 @@
       <div class="pano-modal-stage" id="panoModalStage">
         <canvas id="panoCanvas" aria-label="GPU-rendered 360-degree panorama. Drag to rotate."></canvas>
         <canvas id="panoCpuCanvas" aria-label="Compatible 360-degree panorama renderer. Drag to rotate."></canvas>
-        <canvas id="panoErpCanvas" aria-label="Original ERP JPG frame with ground-truth overlays"></canvas>
+        <canvas id="panoErpCanvas" aria-label="Original ERP frame with ground-truth overlays"></canvas>
         <video id="panoSource" hidden playsinline muted preload="none"></video>
         <!-- ERP-only forward perspective inset: center longitude of the current ERP frame. -->
         <button type="button" class="pano-forward-inset" id="panoForwardInset"
@@ -111,7 +111,7 @@
   <script src="assets/gallery/frames-manifest.js" defer></script>
   <script src="assets/gallery/frames-annotations.bundle.js" defer></script>
   <script src="assets/gallery/gallery-data.js" defer></script>
-  <script src="app.js?v=transparent-20261123" defer></script>
+  <script src="app.js?v=viewer-20261205" defer></script>
   <script src="landing.js?v=offline-20261023" defer></script>
 </body>
 </html>
