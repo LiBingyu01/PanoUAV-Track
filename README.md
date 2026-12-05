@@ -2,50 +2,132 @@
 
 ## Full-Spherical UAV Visual Tracking in the Wild
 
-I introduce **PanoUAV-Track**, a benchmark for single-object tracking in
-full-spherical UAV videos. I release the benchmark interfaces, the evaluation
-protocol, the baseline integrations, the training entry points, and **PUTrack**
-in this repository.
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.27383"><img src="https://img.shields.io/badge/Paper-arXiv-b31b1b.svg" alt="Paper"></a>
+  <a href="https://huggingface.co/datasets/kkk2026/PanoUAV-Track"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffd21e.svg" alt="Dataset"></a>
+  <a href="https://github.com/LiBingyu01/PanoUAV-Track"><img src="https://img.shields.io/github/stars/LiBingyu01/PanoUAV-Track?style=social" alt="GitHub stars"></a>
+</p>
 
-The benchmark contains 1,895 sequences, 507,961 frames, and 2,872 annotated
-objects from daylight, nighttime, and simulated flight. Every frame is a
-360° × 180° equirectangular (ERP) image. My goal is to make panoramic tracking
-experiments easy to inspect and repeat: every run records its data split,
-checkpoint, model variant, source revision, and output directory.
+<p align="center"><a href="README_zh.md">中文 README</a> · <a href="https://libingyu01.github.io/PanoUAV-Track/">Project Page</a> · <a href="https://arxiv.org/abs/2611.27383">Paper</a></p>
+
+PanoUAV-Track is a benchmark and codebase for **single-object tracking from
+UAV-mounted omnidirectional cameras**. Each frame covers a full
+`360° × 180°` field of view and is represented as an equirectangular (ERP)
+image. The release includes the benchmark interfaces, geometry-aware
+evaluation protocol, baseline integrations, training and inference launchers,
+and **PanoUAV-Tracker (PUTrack)**.
+
+<p align="center">
+  <img src="assets/overview.png" alt="Perspective, ground-level panoramic, and full-spherical UAV tracking" width="100%">
+</p>
+
+The benchmark exposes the gap between perspective tracking and spherical UAV
+tracking. Targets change scale with latitude, move continuously across the
+ERP seam, and can appear at arbitrary azimuths and elevations. The benchmark
+and PUTrack are designed to make these effects measurable and reproducible.
+
+## 📢 Updates
+
+- **2026-11-20:** PanoUAV-Track paper released on arXiv.
+- **2026-12-05:** Public code release with unified data, evaluation, model
+  adapters, and PUTrack launchers.
+
+## 🌟 Highlights
+
+- **A full-spherical UAV benchmark:** 1,895 sequences, 507,961 frames, and
+  2,872 annotated targets from real daytime, real nighttime, and simulated
+  flight.
+- **Two target-specification protocols:** visual initialization and natural
+  language referring expressions, with a shared ground-truth definition.
+- **Geometry-aware evaluation:** circular ERP IoU, Success AUC, normalized
+  precision, angular precision, and seam robustness.
+- **PUTrack:** an OSTrack-compatible tracker with a Geometry-Aware Search
+  Adapter (GASA), combining latitude-adaptive search and seam-aware periodic
+  sampling.
+- **Reproducible experiments:** every run records the split, protocol,
+  checkpoint, source revision, and output directory.
+
+## 🛰️ PanoUAV-Track Benchmark
+
+The data pipeline combines real-world 8K panoramic UAV recordings with
+simulation. Tracking clips are constructed through target selection,
+automatic propagation, frame-level correction, and referring-expression
+annotation.
+
+<p align="center">
+  <img src="assets/dataset-construction.png" alt="PanoUAV-Track data construction pipeline" width="100%">
+</p>
+
+| Property | Value |
+|---|---:|
+| Observation | `360° × 180°` equirectangular projection |
+| Sequences | 1,895 |
+| Frames | 507,961 |
+| Annotated targets | 2,872 |
+| Real daytime sequences | 951 |
+| Real nighttime sequences | 606 |
+| Simulated sequences | 338 |
+| Target specification | Visual, language, and joint visual-language |
+
+The ERP representation is horizontally periodic. A target that is continuous
+on the sphere can be split across the left and right image boundaries, so
+ordinary planar IoU can score a correct prediction as incorrect. The shared
+evaluator therefore uses circular geometry and reports both image-space and
+spherical metrics.
+
+<p align="center">
+  <img src="assets/difficulty.png" alt="Projection distortion, position jump, and ERP seam split" width="100%">
+</p>
+
+## 🚀 PanoUAV-Tracker (PUTrack)
+
+PUTrack keeps the OSTrack network, loss, and checkpoint format. The geometry
+changes are isolated in the search branch through GASA:
+
+1. **Latitude-Adaptive Patch Sampling (LAPS)** expands horizontal search
+   coverage as the target approaches the poles, where ERP distortion grows.
+2. **Seam-Aware Search Cropping (SASC)** uses periodic bilinear sampling to
+   construct one continuous search crop when the target crosses the ERP seam.
+3. **Geometry-consistent recovery** maps the network prediction back to ERP
+   coordinates without changing the native tracker interface.
+
+<p align="center">
+  <img src="assets/method.png" alt="PUTrack and GASA overview" width="100%">
+</p>
+
+The paper reports the following headline results on the official test split:
+
+| Setting | Tracker | AUC (%) | Seam AUC<sub>C</sub> (%) | Seam AUC<sub>S</sub> (%) | FPS |
+|---|---|---:|---:|---:|---:|
+| Zero-shot | OSTrack | 75.00 | 63.81 | 57.92 | 143.74 |
+| Zero-shot | **PUTrack** | **84.75** | **86.52** | **85.92** | 112.73 |
+| In-domain | OSTrack | 77.15 | — | 56.34 | — |
+| In-domain | **PUTrack** | **86.57** | — | — | 112.73 |
+
+Zero-shot PUTrack improves AUC by **9.75 points** over the same OSTrack
+checkpoint and substantially reduces the performance drop at ERP boundaries.
+See the paper for the complete model comparison, ablations, and
+perspective-to-spherical analysis.
+
+## 📦 Resources
 
 | Resource | Link |
 |---|---|
 | Paper | [arXiv:2611.27383](https://arxiv.org/abs/2611.27383) |
 | Project page | [libingyu01.github.io/PanoUAV-Track](https://libingyu01.github.io/PanoUAV-Track/) |
-| Dataset | [kkk2026/PanoUAV-Track](https://huggingface.co/datasets/kkk2026/PanoUAV-Track) |
-| Checkpoints | [OtherModel_noft](https://huggingface.co/kkk2026/PanoUAV-Track_OtherModel_noft), [PUTrack](https://huggingface.co/kkk2026/PanoUAV-Track_PUTrack), [OtherModel_ft](https://huggingface.co/kkk2026/PanoUAV-Track_OtherModel_ft) |
+| Dataset | [Hugging Face dataset](https://huggingface.co/datasets/kkk2026/PanoUAV-Track) |
+| PUTrack checkpoints | [PanoUAV-Track_PUTrack](https://huggingface.co/kkk2026/PanoUAV-Track_PUTrack) |
+| Other zero-shot checkpoints | [PanoUAV-Track_OtherModel_noft](https://huggingface.co/kkk2026/PanoUAV-Track_OtherModel_noft) |
+| Fine-tuned checkpoints | [PanoUAV-Track_OtherModel_ft](https://huggingface.co/kkk2026/PanoUAV-Track_OtherModel_ft) |
 
-The dataset is not included in this code release and I do not upload it from
-this repository. The three checkpoint repositories are currently private by
-request; access requires permission from the Hugging Face account owner.
+The dataset and checkpoints are downloaded separately and are intentionally
+not committed to this repository. Checkpoint repositories may require access
+permission from the Hugging Face account owner.
 
-## What I release
+## 🛠️ Installation
 
-I provide three practical workflows:
-
-1. **Direct inference** with released trackers and PUTrack.
-2. **PanoUAV fine-tuning** with the common train → validation checkpoint
-   selection → test protocol.
-3. **PUTrack**, my geometry-aware OSTrack adaptation for ERP distortion and
-   horizontal seam discontinuity.
-
-The `models/` directory keeps each upstream implementation in its own Python
-namespace. `pano_track/` contains the shared data and evaluation interfaces.
-`tools/` contains the release-level commands, while `weights/manifest.json`
-records the exact files published to Hugging Face. Large datasets, checkpoints,
-predictions, and logs are intentionally downloaded or generated at runtime;
-they are not committed to Git history.
-
-## Installation
-
-I recommend Python 3.9 or newer for the shared tools. Each native tracker keeps
-its original PyTorch/CUDA requirements; the environment files and model-specific
-instructions remain in the corresponding `models/` directory.
+The shared tools require Python 3.9 or newer. Native trackers keep their own
+PyTorch/CUDA requirements and environment instructions under `models/`.
 
 ```bash
 git clone https://github.com/LiBingyu01/PanoUAV-Track.git
@@ -56,42 +138,30 @@ python -m pip install -r release/requirements-eval.txt
 python -m pip install -r requirements-tools.txt
 ```
 
-I download the dataset separately and either restore it to `data/final_V2/` or
-pass its location with `--data-root`.
+Restore the `final_V2` dataset under `data/final_V2/`, or provide another
+location with `--data-root`.
 
-The expected local dataset is the `final_V2` release of PanoUAV-Track. In my
-workspace it is stored at `/lby_data01/zhaozy/lby/PanoUAV-Track/data/final_V2`;
-on another machine, use the path where that directory was restored.
+## ⬇️ Checkpoints
 
-## Checkpoints
-
-The three Hugging Face repositories are separated by experiment regime:
-
-| Repository | Contents |
-|---|---|
-| `PanoUAV-Track_OtherModel_noft` | Complete released checkpoints used for zero-shot evaluation of the other baselines |
-| `PanoUAV-Track_PUTrack` | The released OSTrack checkpoint used by zero-shot PUTrack and the validation-selected PUTrack checkpoint |
-| `PanoUAV-Track_OtherModel_ft` | Validation-selected PanoUAV fine-tuned checkpoints for the trainable baselines |
-
-I do not label an experiment “fine-tuned” unless its checkpoint was trained on
-the PanoUAV train split and selected on validation. SAM2.1, SAM2Long, and SAM3.1
-are inference-only in this release. DTPTrack has no complete official released
-zero-shot tracker checkpoint, so I do not fabricate one from a backbone.
-
-Download published files into the local checkpoint tree with:
+Download the published files into the local checkpoint tree:
 
 ```bash
 python tools/download_release_weights.py --repo PUTrack
 python tools/download_release_weights.py --repo OtherModel_noft
 python tools/download_release_weights.py --repo OtherModel_ft
-# Download backbone and auxiliary initialization files as well:
+
+# Backbone and auxiliary initialization files, when required:
 python tools/download_release_weights.py --initialization
 ```
 
-## Direct inference
+The release does not label an experiment as fine-tuned unless its checkpoint
+was trained on the PanoUAV training split and selected on validation. SAM2.1,
+SAM2Long, and SAM3.1 are inference-only in this release.
 
-The unified launcher accepts a model name, regime, split, GPU list, and output
-directory. I recommend a short smoke run before a complete test evaluation.
+## ▶️ Direct Inference
+
+The unified launcher accepts a model, regime, split, GPU list, and output
+directory. A short smoke run checks the environment before a complete test:
 
 ```bash
 python tools/infer.py --model PUTrack --regime zero_shot \
@@ -103,16 +173,15 @@ python tools/infer.py --model OSTrack --regime zero_shot \
   --output runs/ostrack_zero_shot
 ```
 
-The launcher preserves the source-planar-v1 protocol: the native tracker sees
-the original RGB frame and the initial planar bounding box, and the evaluator
-computes circular ERP metrics. A partial run created with `--max-tasks` is a
-launch check, not a benchmark result.
+`--max-tasks` creates a launch check, not a benchmark result. The native
+tracker receives the original RGB frame and the protocol-defined initial
+prompt; the shared evaluator computes circular ERP metrics.
 
-## Fine-tuning
+## 🔧 Fine-tuning
 
-I keep the native network, loss, optimizer, and checkpoint format. The common
-launcher controls the PanoUAV train/validation/test lifecycle and records the
-selected checkpoint.
+The common launcher controls the train → validation checkpoint selection →
+test lifecycle while preserving each native network, loss, optimizer, and
+checkpoint format.
 
 ```bash
 python tools/finetune.py --model OSTrack --data-root data/final_V2 \
@@ -123,44 +192,42 @@ python tools/finetune.py --model OSTrack --data-root data/final_V2 \
   --gpus 0 --smoke --output runs/ostrack_smoke
 ```
 
-The supported trainable models are DTPTrack, DUTrack, JointNLT, MVLM, ORTrack,
-OSTrack, SGLATrack, UETrack, and UVLTrack. Foundation models are inference-only.
-For model-specific CUDA extensions, I follow the upstream environment rather
-than silently replacing it with a generic environment.
+Trainable integrations include DTPTrack, DUTrack, JointNLT, MVLM, ORTrack,
+OSTrack, SGLATrack, UETrack, and UVLTrack. Foundation models are inference
+only. Model-specific CUDA extensions should follow the upstream environment.
 
-## PUTrack
+## 📏 Evaluation Protocol
 
-PUTrack keeps the OSTrack network and changes only the search branch:
+The shared implementation in `pano_track/` and `configs/` provides:
 
-- **LAPS** expands the horizontal search extent according to the latitude of
-  the previous prediction.
-- **SASC** samples a continuous crop across the ERP seam with periodic bilinear
-  sampling and maps the prediction back to ERP `xywh` coordinates.
+- `AUC`: Success AUC over circular ERP IoU;
+- `PNorm`: normalized center precision;
+- `PAng`: spherical angular precision;
+- `AUC_C` and `AUC_S`: full-trajectory and seam-frame robustness;
+- `FPS`: tracker throughput with frame I/O excluded according to the protocol.
 
-The implementation and configuration files are in
-`models/01_visual/PUTrack/`. The full launcher is also available directly:
+Saved predictions can be rescored without loading a tracker. Protocol details,
+split definitions, and input restrictions are documented in
+[`docs/DATA_PROTOCOL.md`](docs/DATA_PROTOCOL.md) and
+[`configs/protocols.json`](configs/protocols.json).
 
-```bash
-cd models/01_visual/PUTrack
-./run_putrack.sh --config configs/default.json --split test --gpus 0,1 \
-  --checkpoint ../../../checkpoints_pretrained/PUTrack/zero_shot/OSTrack_ep0300.pth.tar \
-  --data-root ../../../data/final_V2 --output ../../../runs/putrack_test
+## 🗂️ Repository Structure
+
+```text
+PanoUAV-Track/
+├── configs/                 # Frozen protocols, model interfaces, and jobs
+├── data/                    # Dataset placeholder and local manifests
+├── docs/                    # Benchmark, training, and model documentation
+├── models/                  # Isolated upstream tracker namespaces
+├── pano_track/              # Shared data, geometry, adapters, and metrics
+├── scripts/                 # Preparation, evaluation, and training helpers
+├── tests/                   # Protocol and geometry unit tests
+├── tools/                   # Release-level inference and fine-tuning launchers
+├── weights/                 # Published checkpoint manifest
+└── assets/                  # Paper figures used in this README
 ```
 
-I keep the original `OSTrack_GASA` name in the source tree for provenance and
-the renamed `PUTrack` tree for the paper-facing interface. The geometry unit
-tests can be run without a GPU:
-
-```bash
-PYTHONPATH=models/01_visual/PUTrack python -m unittest discover \
-  -s models/01_visual/PUTrack/tests -v
-```
-
-## Evaluation and citation
-
-I compute AUC, PNorm, PAng, AUCC, AUCS, and FPS with the shared code in
-`pano_track/` and the protocol files under `configs/`. Saved prediction files
-can be scored again without loading a model. Please cite:
+## 📚 Citation
 
 ```bibtex
 @article{li2026panouavtrack,
@@ -174,9 +241,13 @@ can be scored again without loading a model. Please cite:
 }
 ```
 
-## License and acknowledgements
+## 📄 License and Acknowledgements
 
-I release the original PanoUAV-Track glue code under the MIT License. The
-upstream trackers and their checkpoints remain under their own licenses; I keep
-their notices in each model directory and list the source commits in
-`manifests/download.lock.json`. Please read those notices before redistribution.
+The PanoUAV-Track glue code is released under the MIT License. Upstream
+trackers, dependencies, and checkpoints retain their original licenses; the
+corresponding notices are kept in each model directory and summarized in
+`THIRD_PARTY_NOTICES.md` and `manifests/download.lock.json`.
+
+The figures in `assets/` are reproduced from the PanoUAV-Track paper under the
+paper's CC BY 4.0 license. The benchmark and adapters build on the open-source
+tracking, segmentation, and foundation-model communities.
