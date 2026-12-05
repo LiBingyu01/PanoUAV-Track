@@ -1,0 +1,5 @@
+# Existing project language-tracking dependencies and CUDA PyTorch are required.
+transformers==4.44.2
+python-dateutil==2.9.0.post0
+shapely==2.1.2
+matplotlib==3.10.7

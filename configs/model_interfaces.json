@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "coordinate_contract": {
+    "input_frames": "Unmodified RGB HxWx3; native model resizing/cropping only",
+    "bbox_format": "xywh",
+    "coordinate_origin": 0,
+    "prediction_space": "Planar original-image xywh clipped to the image; no modulo wrapping",
+    "language_only_gt_bbox_access": false,
+    "initialization": "One ordinary planar envelope of visible initial GT",
+    "protocol": "source-planar-v1"
+  },
+  "models": [
+    {
+      "name": "DTPTrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/DTPTrack",
+      "status": "source_only",
+      "adapter_kind": "trackit_dataset",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "trackit_bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/DTPTrack/main.py",
+        "models/01_visual/DTPTrack/trackit/runners/evaluation/distributed/tracker_evaluator/default/pipelines/DTPTrack/__init__.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/DTPTrack/trackit/runners/evaluation/distributed/tracker_evaluator/default/pipelines/DTPTrack/__init__.py",
+          "contains": [
+            "def initialize",
+            "def track"
+          ]
+        }
+      ],
+      "notes": [
+        "Requires Trackit dataset registration/export rather than a PyTracking tracker object."
+      ]
+    },
+    {
+      "name": "ORTrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/ORTrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/ORTrack/lib/test/tracker/ortrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/ORTrack/lib/test/tracker/ortrack.py",
+          "contains": [
+            "def initialize(self, image, info: dict)",
+            "def track(self, image",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "OSTrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/OSTrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/OSTrack/lib/test/tracker/ostrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/OSTrack/lib/test/tracker/ostrack.py",
+          "contains": [
+            "def initialize(self, image, info: dict)",
+            "def track(self, image",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "SGLATrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/SGLATrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/SGLATrack/lib/test/tracker/sglatrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/SGLATrack/lib/test/tracker/sglatrack.py",
+          "contains": [
+            "def initialize(self, image, info: dict)",
+            "def track(self, image",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "The registry targets the original SGLATrack entry, not SGLATrackV2."
+      ]
+    },
+    {
+      "name": "DUTrack",
+      "category": "vision_language",
+      "repo_path": "models/03_vision_language/DUTrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision",
+        "vl"
+      ],
+      "benchmark_modes": [
+        "vision",
+        "vl"
+      ],
+      "native_modes": [
+        "vision_class"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox_class"
+        },
+        "vl": {
+          "prompt_style": "bbox_class"
+        }
+      },
+      "entrypoints": [
+        "models/03_vision_language/DUTrack/lib/test/tracker/dutrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/03_vision_language/DUTrack/lib/test/tracker/dutrack.py",
+          "contains": [
+            "info['init_bbox']",
+            "info['class']",
+            "descriptgenRefiner",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "The released tracker consumes init_bbox plus a category and generates its own text with BLIP.",
+        "The V-L bridge preserves the native class-to-BLIP behavior; it does not substitute the benchmark caption, so report this distinction with results."
+      ]
+    },
+    {
+      "name": "UETrack",
+      "category": "vision_language",
+      "repo_path": "models/03_vision_language/UETrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision",
+        "vl"
+      ],
+      "benchmark_modes": [
+        "vision",
+        "vl"
+      ],
+      "native_modes": [
+        "vision",
+        "vl"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox",
+          "required_config": {
+            "TEST.MULTI_MODAL_LANGUAGE.DEFAULT": false,
+            "TEST.USE_NLP.DEFAULT": false
+          }
+        },
+        "vl": {
+          "prompt_style": "bbox_nlp",
+          "required_config": {
+            "TEST.MULTI_MODAL_LANGUAGE.DEFAULT": true,
+            "TEST.USE_NLP.DEFAULT": true
+          }
+        }
+      },
+      "entrypoints": [
+        "models/03_vision_language/UETrack/lib/test/tracker/uetrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/03_vision_language/UETrack/lib/test/tracker/uetrack.py",
+          "contains": [
+            "info['init_bbox']",
+            "info.get(\"init_nlp\")",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "PanoUAV V-L mode maps to the native RGB-language task index 1 rather than leaving task_index_batch unset."
+      ]
+    },
+    {
+      "name": "UVLTrack",
+      "category": "vision_language",
+      "repo_path": "models/03_vision_language/UVLTrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision",
+        "language",
+        "vl"
+      ],
+      "benchmark_modes": [
+        "vision",
+        "language",
+        "vl"
+      ],
+      "native_modes": [
+        "BBOX",
+        "NL",
+        "NLBBOX"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox",
+          "required_config": {
+            "TEST.MODE": "BBOX"
+          }
+        },
+        "language": {
+          "prompt_style": "language",
+          "required_config": {
+            "TEST.MODE": "NL"
+          }
+        },
+        "vl": {
+          "prompt_style": "bbox_language",
+          "required_config": {
+            "TEST.MODE": "NLBBOX"
+          }
+        }
+      },
+      "entrypoints": [
+        "models/03_vision_language/UVLTrack/lib/test/tracker/uvltrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/03_vision_language/UVLTrack/lib/test/tracker/uvltrack.py",
+          "contains": [
+            "self.cfg.TEST.MODE == 'NL'",
+            "self.cfg.TEST.MODE == 'NLBBOX'",
+            "info['language']",
+            "info['init_bbox']",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Use tracker.state after NL initialize as the first-frame grounding prediction."
+      ]
+    },
+    {
+      "name": "SAM2.1",
+      "category": "foundation",
+      "repo_path": "models/04_foundation/SAM2.1",
+      "status": "source_only",
+      "adapter_kind": "sam_video",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "sam_box"
+        }
+      },
+      "entrypoints": [
+        "models/04_foundation/SAM2.1/sam2/sam2_video_predictor.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/04_foundation/SAM2.1/sam2/sam2_video_predictor.py",
+          "contains": [
+            "def init_state",
+            "def add_new_points_or_box",
+            "def propagate_in_video"
+          ]
+        }
+      ],
+      "notes": [
+        "Run in its own environment and inject a fixed mask-to-box policy into the bridge."
+      ]
+    },
+    {
+      "name": "SAM2Long",
+      "category": "foundation",
+      "repo_path": "models/04_foundation/SAM2Long",
+      "status": "source_only",
+      "adapter_kind": "sam2long_video",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "sam_box"
+        }
+      },
+      "entrypoints": [
+        "models/04_foundation/SAM2Long/sam2/sam2_video_predictor.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/04_foundation/SAM2Long/sam2/sam2_video_predictor.py",
+          "contains": [
+            "def init_state",
+            "def add_new_points_or_box",
+            "def propagate_in_video"
+          ]
+        }
+      ],
+      "notes": [
+        "Uses its own sam2 package namespace and must be isolated from SAM2.1."
+      ]
+    },
+    {
+      "name": "SAM3.1",
+      "category": "foundation",
+      "repo_path": "models/04_foundation/SAM3.1",
+      "status": "source_only",
+      "adapter_kind": "sam3_video",
+      "paper_modes": [
+        "vision",
+        "language",
+        "vl"
+      ],
+      "benchmark_modes": [
+        "vision",
+        "language",
+        "vl"
+      ],
+      "native_modes": [
+        "vision",
+        "language"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "sam_box"
+        },
+        "language": {
+          "prompt_style": "language",
+          "instance_policy": "largest_initial_mask"
+        },
+        "vl": {
+          "prompt_style": "bbox_language"
+        }
+      },
+      "entrypoints": [
+        "models/04_foundation/SAM3.1/sam3/model/sam3_tracking_predictor.py",
+        "models/04_foundation/SAM3.1/sam3/model_builder.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/04_foundation/SAM3.1/sam3/model/sam3_tracking_predictor.py",
+          "contains": [
+            "def init_state",
+            "def add_new_points_or_box",
+            "def propagate_in_video"
+          ]
+        },
+        {
+          "path": "models/04_foundation/SAM3.1/sam3/model_builder.py",
+          "contains": [
+            "add_prompt",
+            "propagate_in_video"
+          ]
+        }
+      ],
+      "notes": [
+        "Language mode never receives the initialization bbox. If text returns multiple instances, select the largest initial mask without consulting GT, then preserve that identity during propagation."
+      ]
+    },
+    {
+      "name": "JointNLT",
+      "category": "language",
+      "repo_path": "models/02_language/JointNLT",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "language",
+        "vl"
+      ],
+      "benchmark_modes": [
+        "language"
+      ],
+      "native_modes": [
+        "language",
+        "vl"
+      ],
+      "mode_settings": {
+        "language": {
+          "prompt_style": "nlp",
+          "required_config": {
+            "TEST.TEST_METHOD": "JOINT"
+          }
+        }
+      },
+      "entrypoints": [
+        "models/02_language/JointNLT/lib/test/tracker/jointnlt.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/02_language/JointNLT/lib/test/tracker/jointnlt.py",
+          "contains": [
+            "def initialize",
+            "def track",
+            "init_nlp",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Language-only zero-shot evaluation; first-frame localization is predicted from the full image and caption, without ground-truth boxes."
+      ]
+    },
+    {
+      "name": "MVLM",
+      "category": "language",
+      "repo_path": "models/02_language/MVLM",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "language",
+        "vl"
+      ],
+      "benchmark_modes": [
+        "language"
+      ],
+      "native_modes": [
+        "language",
+        "vl"
+      ],
+      "mode_settings": {
+        "language": {
+          "prompt_style": "nlp",
+          "required_config": {
+            "MODEL.ENCODER.TEMPLATE_FREE": true,
+            "TEST.MULTI_MODAL_LANGUAGE.DEFAULT": true,
+            "TEST.USE_NLP.DEFAULT": true
+          }
+        }
+      },
+      "entrypoints": [
+        "models/02_language/MVLM/lib/test/tracker/mvlm.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/02_language/MVLM/lib/test/tracker/mvlm.py",
+          "contains": [
+            "def initialize",
+            "def track",
+            "init_nlp",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Language-only zero-shot evaluation; first-frame localization is predicted from the full image and caption, without ground-truth boxes."
+      ]
+    },
+    {
+      "name": "ODTrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/ODTrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/ODTrack/lib/test/tracker/odtrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/ODTrack/lib/test/tracker/odtrack.py",
+          "contains": [
+            "def initialize",
+            "def track",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Native recurrent/template state retained in original full-frame coordinates; upstream search cropping and padding."
+      ]
+    },
+    {
+      "name": "MCITrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/MCITrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/MCITrack/lib/test/tracker/mcitrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/MCITrack/lib/test/tracker/mcitrack.py",
+          "contains": [
+            "def initialize",
+            "def track",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Native recurrent/template state retained in original full-frame coordinates; upstream search cropping and padding."
+      ]
+    },
+    {
+      "name": "MambaLCT",
+      "category": "visual",
+      "repo_path": "models/01_visual/MambaLCT",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/MambaLCT/lib/test/tracker/mambalct.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/MambaLCT/lib/test/tracker/mambalct.py",
+          "contains": [
+            "def initialize",
+            "def track",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Native recurrent/template state retained in original full-frame coordinates; upstream search cropping and padding."
+      ]
+    },
+    {
+      "name": "LETrack",
+      "category": "visual",
+      "repo_path": "models/01_visual/LETrack",
+      "status": "source_only",
+      "adapter_kind": "frame_tracker",
+      "paper_modes": [
+        "vision"
+      ],
+      "benchmark_modes": [
+        "vision"
+      ],
+      "native_modes": [
+        "vision"
+      ],
+      "mode_settings": {
+        "vision": {
+          "prompt_style": "bbox"
+        }
+      },
+      "entrypoints": [
+        "models/01_visual/LETrack/lib/test/tracker/letrack.py"
+      ],
+      "source_probes": [
+        {
+          "path": "models/01_visual/LETrack/lib/test/tracker/letrack.py",
+          "contains": [
+            "def initialize(self, image, info: dict)",
+            "def track(self, image",
+            "target_bbox"
+          ]
+        }
+      ],
+      "notes": [
+        "Official baseline_WOCE with native temporal history, released epoch 298 tracker and source-planar-v1 inference.",
+        "The upstream function named vit_base_patch16_224 actually builds a 192-dimensional, 12-layer, 3-head DeiT-Tiny-sized backbone."
+      ]
+    }
+  ]
+}

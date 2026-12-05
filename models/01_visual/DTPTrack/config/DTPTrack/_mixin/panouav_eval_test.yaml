@@ -1,0 +1,35 @@
+- path: "run.task"
+  action: "retain"
+  value: "eval"
+- path: "run.data"
+  action: "retain"
+  value: "eval"
+- path: "run.runner"
+  action: "retain"
+  value: "test"
+- path: "run.num_epochs"
+  value: 1
+- path: "run.data.eval.source.parameters"
+  value:
+    filters:
+      - type: "data_cleaning.annotation_standard"
+        parameters:
+          bounding_box_format: "XYXY"
+          bounding_box_coordinate_system: "Continuous"
+    datasets:
+      - name: "PanoUAV"
+        type: "SOT"
+        splits: ["test"]
+- path: "run.data.eval.sampler"
+  action: "remove"
+  value: "repeat_times"
+- path: "run.data.eval.result_collector"
+  value:
+    async_worker: true
+    log_summary: false
+    dispatch:
+      - match:
+          name: "PanoUAV"
+        handlers:
+          - type: "one_pass_evaluation_compatible"
+            file_name: "ope_results"

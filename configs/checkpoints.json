@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "root": "checkpoints",
+  "shared_artifacts": [
+    {
+      "name": "DINOv2-ViT-B-14",
+      "url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+      "relative_path": "shared/dinov2/dinov2_vitb14_pretrain.pth",
+      "kind": "backbone_init",
+      "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+    },
+    {
+      "name": "MAE-ViT-B",
+      "url": "https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth",
+      "relative_path": "shared/mae/mae_pretrain_vit_base.pth",
+      "kind": "backbone_init",
+      "sha256": "aec5f0b68e5f3193a00b07bc65a37440db549c15b36b8bea242606cc40c4bc5d"
+    },
+    {
+      "name": "DeiT-Tiny",
+      "url": "https://dl.fbaipublicfiles.com/deit/deit_tiny_patch16_224-a1311bcf.pth",
+      "relative_path": "shared/deit/deit_tiny_patch16_224-a1311bcf.pth",
+      "kind": "backbone_init",
+      "sha256": "a1311bcf4f24e3c95adaa75535db67bc4412d95535b98f7c1dfd1164dda41c97"
+    },
+    {
+      "name": "DeiT-Tiny-Distilled",
+      "url": "https://dl.fbaipublicfiles.com/deit/deit_tiny_distilled_patch16_224-b40b3cf7.pth",
+      "relative_path": "shared/deit/deit_tiny_distilled_patch16_224-b40b3cf7.pth",
+      "kind": "backbone_init",
+      "sha256": "b40b3cf7d94a9cf8c7902e696de6aada1203d6eef58fe70c231f443426f845b3"
+    },
+    {
+      "name": "CLIP-ViT-L-14-native",
+      "url": "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt",
+      "relative_path": "shared/clip/ViT-L-14.pt",
+      "kind": "text_image_init",
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+    },
+    {
+      "name": "BERT-base-uncased-config",
+      "method": "hf_file",
+      "repo_id": "google-bert/bert-base-uncased",
+      "filename": "config.json",
+      "relative_path": "shared/bert/bert-base-uncased/config.json",
+      "kind": "language_init"
+    },
+    {
+      "name": "BERT-base-uncased-weights",
+      "method": "hf_file",
+      "repo_id": "google-bert/bert-base-uncased",
+      "filename": "pytorch_model.bin",
+      "relative_path": "shared/bert/bert-base-uncased/pytorch_model.bin",
+      "kind": "language_init"
+    },
+    {
+      "name": "BERT-base-uncased-vocab",
+      "method": "hf_file",
+      "repo_id": "google-bert/bert-base-uncased",
+      "filename": "vocab.txt",
+      "relative_path": "shared/bert/bert-base-uncased/vocab.txt",
+      "kind": "tokenizer"
+    },
+    {
+      "name": "SAM2.1-Hiera-Large",
+      "url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt",
+      "relative_path": "shared/sam2/sam2.1_hiera_large.pt",
+      "kind": "foundation_checkpoint",
+      "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+    },
+    {
+      "name": "FastITPN-Base-CLIPL",
+      "method": "hf_file",
+      "repo_id": "xche32/SUTrack",
+      "filename": "pretrained/itpn/fast_itpn_base_clipl_e1600.pt",
+      "relative_path": "shared/itpn/fast_itpn_base_clipl_e1600.pt",
+      "kind": "backbone_init",
+      "sha256": "626fd426dd89b2681d8b3942fa00e05fffb467af111c7bbd6a0a4b8bc0afc388"
+    },
+    {
+      "name": "Swin-B-224-IN22K",
+      "url": "https://github.com/SwinTransformer/storage/releases/download/v1.0.0/swin_base_patch4_window7_224_22k.pth",
+      "relative_path": "shared/swin/swin_base_patch4_window7_224_22k.pth",
+      "kind": "backbone_init",
+      "sha256": "d5e6bcfda4c1d73bc325829745d2fabe1ef1bc9e58f651b2fd0fa9feb56a20f6"
+    }
+  ],
+  "models": {
+    "DTPTrack": {
+      "source_url": "https://github.com/NorahGreen/DTPTrack",
+      "default_variant": "DTPTrack Base",
+      "links": [
+        {
+          "artifact": "DINOv2-ViT-B-14",
+          "path": "pretrained/dinov2_vitb14_pretrain.pth"
+        }
+      ],
+      "artifacts": []
+    },
+    "ORTrack": {
+      "source_url": "https://github.com/wuyou3474/ORTrack",
+      "default_variant": "ortrack/deit_tiny_patch16_224",
+      "links": [
+        {
+          "artifact": "DeiT-Tiny",
+          "path": "pretrained_models/deit_tiny_patch16_224-a1311bcf.pth"
+        }
+      ],
+      "artifacts": []
+    },
+    "OSTrack": {
+      "source_url": "https://github.com/botaoye/OSTrack",
+      "default_variant": "ostrack/vitb_256_mae_ce_32x4_ep300",
+      "links": [
+        {
+          "artifact": "MAE-ViT-B",
+          "path": "pretrained_models/mae_pretrain_vit_base.pth"
+        }
+      ],
+      "artifacts": []
+    },
+    "SGLATrack": {
+      "source_url": "https://github.com/GXNU-ZhongLab/SGLATrack",
+      "default_variant": "sglatrack/deit_distilled",
+      "links": [
+        {
+          "artifact": "DeiT-Tiny-Distilled",
+          "path": "pretrained_models/deit_tiny_distilled_patch16_224.pth"
+        }
+      ],
+      "artifacts": []
+    },
+    "DUTrack": {
+      "source_url": "https://github.com/GXNU-ZhongLab/DUTrack",
+      "default_variant": "dutrack/dutrack_256_full",
+      "links": [
+        {
+          "artifact": "FastITPN-Base-CLIPL",
+          "path": "pretrained_models/fast_itpn_base_clipl_e1600.pt"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "BERT-base-cased-HF",
+          "method": "hf_snapshot",
+          "repo_id": "google-bert/bert-base-cased",
+          "allow_patterns": [
+            "config.json",
+            "pytorch_model.bin",
+            "tokenizer_config.json",
+            "tokenizer.json",
+            "vocab.txt"
+          ],
+          "expected_files": [
+            "config.json",
+            "pytorch_model.bin",
+            "vocab.txt"
+          ],
+          "path": "pretrained_models/bert-base-cased",
+          "kind": "language_init"
+        },
+        {
+          "name": "BLIP-image-captioning-base-config",
+          "method": "hf_snapshot",
+          "repo_id": "Salesforce/blip-image-captioning-base",
+          "allow_patterns": [
+            "config.json",
+            "preprocessor_config.json",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.txt"
+          ],
+          "expected_files": [
+            "config.json",
+            "preprocessor_config.json",
+            "vocab.txt"
+          ],
+          "path": "pretrained_models/blip-image-captioning-base",
+          "kind": "vision_language_init"
+        },
+        {
+          "name": "BLIP-image-captioning-base-weights",
+          "method": "http",
+          "url": "https://huggingface.co/Salesforce/blip-image-captioning-base/resolve/main/pytorch_model.bin",
+          "path": "pretrained_models/blip-image-captioning-base/pytorch_model.bin",
+          "kind": "vision_language_init",
+          "sha256": "d6638651a5526cc2ede56f2b5104d6851b0755816d220e5e046870430180c767"
+        }
+      ]
+    },
+    "UETrack": {
+      "source_url": "https://github.com/kangben258/UETrack",
+      "default_variant": "uetrack/uetrack_base",
+      "links": [
+        {
+          "artifact": "CLIP-ViT-L-14-native",
+          "path": "pretrained_models/ViT-L-14.pt"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "SUTRACK-Base-teacher",
+          "method": "http",
+          "url": "https://huggingface.co/kangben258/UETrack/resolve/main/uetrack/pretrained_models/sutrack_b/SUTRACK_ep0300.pth.tar",
+          "path": "pretrained_models/sutrack_b/SUTRACK_ep0300.pth.tar",
+          "kind": "teacher_checkpoint",
+          "sha256": "3903a5dde304680439636fd803de06985ead34d876e70990d7c6b2689e604090"
+        },
+        {
+          "name": "FastITPN-Tiny-1600e-student",
+          "method": "hf_file",
+          "repo_id": "kangben258/UETrack",
+          "filename": "uetrack/pretrained_models/fast_itpn_tiny_1600e_1k.pt",
+          "source_url": "https://huggingface.co/kangben258/UETrack/tree/main/uetrack/pretrained_models",
+          "path": "pretrained_models/fast_itpn_tiny_1600e_1k.pt",
+          "kind": "backbone_init",
+          "sha256": "5f144a02627d08230e5e336f431a1a27fe6dbe94d5172400a30f5232ce84790a"
+        }
+      ]
+    },
+    "UVLTrack": {
+      "source_url": "https://github.com/OpenSpaceAI/UVLTrack",
+      "default_variant": "uvltrack/baseline_base",
+      "links": [
+        {
+          "artifact": "MAE-ViT-B",
+          "path": "pretrain/mae_pretrain_vit_base.pth"
+        },
+        {
+          "artifact": "BERT-base-uncased-config",
+          "path": "pretrain/bert/config.json"
+        },
+        {
+          "artifact": "BERT-base-uncased-weights",
+          "path": "pretrain/bert/pytorch_model.bin"
+        },
+        {
+          "artifact": "BERT-base-uncased-vocab",
+          "path": "pretrain/bert/vocab.txt"
+        }
+      ],
+      "artifacts": []
+    },
+    "SAM2.1": {
+      "source_url": "https://github.com/facebookresearch/sam2",
+      "default_variant": "sam2.1_hiera_large",
+      "links": [
+        {
+          "artifact": "SAM2.1-Hiera-Large",
+          "path": "checkpoints/sam2.1_hiera_large.pt"
+        }
+      ],
+      "artifacts": []
+    },
+    "SAM2Long": {
+      "source_url": "https://github.com/Mark12Ding/SAM2Long",
+      "default_variant": "sam2.1_hiera_large",
+      "links": [
+        {
+          "artifact": "SAM2.1-Hiera-Large",
+          "path": "checkpoints/sam2.1_hiera_large.pt"
+        }
+      ],
+      "artifacts": []
+    },
+    "SAM3.1": {
+      "source_url": "https://github.com/facebookresearch/sam3",
+      "default_variant": "sam3.1_multiplex",
+      "links": [],
+      "artifacts": [
+        {
+          "name": "SAM3.1-multiplex",
+          "method": "hf_snapshot",
+          "repo_id": "facebook/sam3.1",
+          "allow_patterns": [
+            "*.json",
+            "*.txt",
+            "*.pt"
+          ],
+          "expected_files": [
+            "config.json",
+            "sam3.1_multiplex.pt"
+          ],
+          "path": "checkpoints/sam3.1",
+          "kind": "foundation_checkpoint",
+          "gated": true
+        }
+      ]
+    },
+    "JointNLT": {
+      "source_url": "https://github.com/lizhou-cs/JointNLT",
+      "default_variant": "jointnlt/swin_b_ep300",
+      "links": [
+        {
+          "artifact": "BERT-base-uncased-config",
+          "path": "pretrained/bert/config.json"
+        },
+        {
+          "artifact": "BERT-base-uncased-weights",
+          "path": "pretrained/bert/pytorch_model.bin"
+        },
+        {
+          "artifact": "BERT-base-uncased-vocab",
+          "path": "pretrained/bert/vocab.txt"
+        },
+        {
+          "artifact": "Swin-B-224-IN22K",
+          "path": "pretrained/swin_base_patch4_window7_224_22k.pth"
+        }
+      ],
+      "artifacts": []
+    },
+    "MVLM": {
+      "source_url": "https://github.com/inha-vllab/MVLM",
+      "default_variant": "mvlm/mvlm_TF",
+      "links": [
+        {
+          "artifact": "CLIP-ViT-L-14-native",
+          "path": "pretrained/clip/ViT-L-14.pt"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "FastITPN-Base-CLIPL",
+          "method": "hf_file",
+          "repo_id": "xche32/SUTrack",
+          "filename": "pretrained/itpn/fast_itpn_base_clipl_e1600.pt",
+          "source_url": "https://github.com/sunsmarterjie/iTPN",
+          "kind": "backbone_init",
+          "sha256": "626fd426dd89b2681d8b3942fa00e05fffb467af111c7bbd6a0a4b8bc0afc388",
+          "path": "pretrained/itpn/fast_itpn_base_clipl_e1600.pt"
+        }
+      ]
+    },
+    "ODTrack": {
+      "source_url": "https://github.com/GXNU-ZhongLab/ODTrack",
+      "default_variant": "odtrack/baseline",
+      "links": [],
+      "artifacts": [],
+      "notes": "Full-tracker inference only; generic training initialization not provisioned."
+    },
+    "MCITrack": {
+      "source_url": "https://github.com/kangben258/MCITrack",
+      "default_variant": "mcitrack/mcitrack_b224",
+      "links": [],
+      "artifacts": [],
+      "notes": "Full-tracker inference only; generic training initialization not provisioned."
+    },
+    "MambaLCT": {
+      "source_url": "https://github.com/GXNU-ZhongLab/MambaLCT",
+      "default_variant": "mambalct/baseline_256",
+      "links": [],
+      "artifacts": [],
+      "notes": "Full-tracker inference only; generic training initialization not provisioned."
+    },
+    "LETrack": {
+      "source_url": "https://github.com/GXNU-ZhongLab/LETrack",
+      "default_variant": "letrack/baseline_WOCE",
+      "links": [
+        {
+          "artifact": "DeiT-Tiny-Distilled",
+          "path": "pretrained_networks/deit_tiny_distilled.pth"
+        }
+      ],
+      "artifacts": []
+    }
+  }
+}

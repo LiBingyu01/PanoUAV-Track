@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "foundation_training": false,
+    "ssia_included": false,
+    "final_checkpoint_required_for_inference": true,
+    "backbone_is_not_final_checkpoint": true,
+    "frame_inference": "Unmodified RGB frames; planar initialization envelope; upstream cropping, padding and state; no panorama augmentation.",
+    "inference_protocol": "source-planar-v1"
+  },
+  "models": {
+    "DTPTrack": {
+      "mode": "vision",
+      "inference_factory": null,
+      "native_inference_entrypoint": "scripts/run_trackit_inference.sh",
+      "native_training_entrypoint": "scripts/run_trackit_train_eval.sh",
+      "family": "trackit",
+      "dataloader_verified": true,
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "ORTrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "OSTrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "SGLATrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "native_inference_entrypoint": "scripts/run_visual_pretrained.sh",
+      "python": ".venvs/visual_tracking/bin/python",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "DUTrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "UETrack": {
+      "mode": "vl",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "UVLTrack": {
+      "mode": "vl",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "SAM2.1": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.sam_native:build_sam21",
+      "training_factory": null,
+      "family": "foundation",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "SAM2Long": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.sam_native:build_sam2long",
+      "training_factory": null,
+      "family": "foundation",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "SAM3.1": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.sam_native:build_sam3",
+      "training_factory": null,
+      "family": "foundation",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "JointNLT": {
+      "mode": "language",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_inference_entrypoint": "scripts/run_language_zero_shot.sh",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "notes": "Language-only training uses generic Swin-B ImageNet-22K and BERT initialization; full tracker checkpoints are forbidden.",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "MVLM": {
+      "mode": "language",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_inference_entrypoint": "scripts/run_language_zero_shot.sh",
+      "native_training_entrypoint": "scripts/run_ltr_train_eval.sh",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "notes": "Language-only training uses generic Fast-iTPN-B and CLIP initialization; full tracker checkpoints are forbidden.",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "ODTrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_inference_entrypoint": "scripts/run_visual_pretrained.sh",
+      "native_training_entrypoint": null,
+      "family": "pytracking",
+      "dataloader_verified": false,
+      "python": ".venvs/visual_tracking/bin/python",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "MCITrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_inference_entrypoint": "scripts/run_visual_pretrained.sh",
+      "native_training_entrypoint": null,
+      "family": "pytracking",
+      "dataloader_verified": false,
+      "python": ".venvs/visual_tracking/bin/python",
+      "coordinate_bridge": "source-planar-v1",
+      "native_dataset": "PanoUAV (upstream DEFAULT)",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "MambaLCT": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "native_inference_entrypoint": "scripts/run_visual_pretrained.sh",
+      "native_training_entrypoint": null,
+      "family": "pytracking",
+      "dataloader_verified": false,
+      "python": ".venvs/visual_tracking/bin/python",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": false,
+      "verification_note": "New planar protocol: CPU contract checks only; full GPU benchmark has not been rerun."
+    },
+    "LETrack": {
+      "mode": "vision",
+      "inference_factory": "pano_track.adapters.pytracking_native:build",
+      "family": "pytracking",
+      "dataloader_verified": true,
+      "native_inference_entrypoint": "scripts/run_visual_pretrained.sh",
+      "python": ".venvs/visual_tracking/bin/python",
+      "coordinate_bridge": "source-planar-v1",
+      "inference_verified": true,
+      "verification_note": "Complete final_V2/test succeeded: 569 sequences, 796 targets (792 valid), eight GPU shards, all five metrics checked, zero missing valid-frame predictions.",
+      "verification": "reports/letrack_integration.json",
+      "results": "results/zero-shot_final/01_visual/LETrack/summary.json"
+    }
+  }
+}

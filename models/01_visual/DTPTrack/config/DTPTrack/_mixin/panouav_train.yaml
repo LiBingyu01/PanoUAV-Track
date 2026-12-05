@@ -1,0 +1,46 @@
+- path: "run.task"
+  action: "retain"
+  value:
+    - "train"
+    - "val"
+- path: "run.data"
+  action: "retain"
+  value:
+    - "train"
+    - "val"
+- path: "run.runner"
+  action: "retain"
+  value: "train"
+- path: "run.data.train.source.parameters"
+  value: &panouav_train_source
+    filters:
+      - type: "data_cleaning.annotation_standard"
+        parameters:
+          bounding_box_format: "XYXY"
+          bounding_box_coordinate_system: "Continuous"
+    datasets:
+      - name: "PanoUAV"
+        type: "SOT"
+        splits: ["train"]
+- path: "run.data.train.sampler"
+  action: "remove"
+  value: "weight"
+- path: "run.data.val.source.parameters"
+  value:
+    filters:
+      - type: "data_cleaning.annotation_standard"
+        parameters:
+          bounding_box_format: "XYXY"
+          bounding_box_coordinate_system: "Continuous"
+    datasets:
+      - name: "PanoUAV"
+        type: "SOT"
+        splits: ["val"]
+- path: "run.checkpoint"
+  value:
+    - type: "regular"
+      epoch_trigger:
+        interval: 1
+        last: true
+      resumable: true
+      max_to_keep: -1

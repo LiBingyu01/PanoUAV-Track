@@ -1,0 +1,162 @@
+[
+  {
+    "path": "models/01_visual/DTPTrack",
+    "commit": "8a6d04c2b918667f1717f73555dca8198d3b11a0",
+    "remote": "https://github.com/NorahGreen/DTPTrack.git",
+    "licenses": []
+  },
+  {
+    "path": "models/01_visual/MCITrack",
+    "commit": "e667193eaec4c8a73d4bdd856a662aecdb844b43",
+    "remote": "https://github.com/kangben258/MCITrack.git",
+    "licenses": []
+  },
+  {
+    "path": "models/01_visual/MambaLCT",
+    "commit": "0457044f67a0a033b85c0447376fc4bde0cfc10d",
+    "remote": "https://github.com/GXNU-ZhongLab/MambaLCT.git",
+    "licenses": []
+  },
+  {
+    "path": "models/01_visual/ODTrack",
+    "commit": "88c0a8e4b50faa8fe4e087f1f4b634dc78b6911d",
+    "remote": "https://github.com/GXNU-ZhongLab/ODTrack.git",
+    "licenses": [
+      "models/01_visual/ODTrack/LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/ORTrack",
+    "commit": "ede2ed47f566b07f70fd5d81630597e05a54e96f",
+    "remote": "https://github.com/wuyou3474/ORTrack.git",
+    "licenses": [
+      "models/01_visual/ORTrack/LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/OSTrack",
+    "commit": "33b5e12586216b7fd0e95d255bd01ba44cbec759",
+    "remote": "https://github.com/botaoye/OSTrack.git",
+    "licenses": [
+      "models/01_visual/OSTrack/LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/OSTrack_GASA",
+    "licenses": [
+      "models/01_visual/OSTrack_GASA/LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/SGLATrack",
+    "commit": "6eb0f977d3a5f6c080b8b2ec89c3e97705384afe",
+    "remote": "https://github.com/GXNU-ZhongLab/SGLATrack.git",
+    "licenses": [
+      "models/01_visual/SGLATrack/LICENSE.txt"
+    ]
+  },
+  {
+    "path": "models/02_language/JointNLT",
+    "commit": "94b338e19f7bc4a4d9646b0f0ac82321e9bddb26",
+    "remote": "https://github.com/lizhou-cs/JointNLT.git",
+    "licenses": [
+      "models/02_language/JointNLT/LICENSE"
+    ]
+  },
+  {
+    "path": "models/02_language/MVLM",
+    "commit": "5f48b8dd8e4a670d1e11cf7144944b04ac536887",
+    "remote": "https://github.com/inha-vllab/MVLM.git",
+    "licenses": []
+  },
+  {
+    "path": "models/03_vision_language/DUTrack",
+    "commit": "490d998528077ac2138b34f96a04e74e923eb45c",
+    "remote": "https://github.com/GXNU-ZhongLab/DUTrack.git",
+    "licenses": []
+  },
+  {
+    "path": "models/03_vision_language/DUTrack_GASA",
+    "licenses": []
+  },
+  {
+    "path": "models/03_vision_language/UETrack",
+    "commit": "fd13b0eaf16d51536008295f3b27807c69eaad50",
+    "remote": "https://github.com/kangben258/UETrack.git",
+    "licenses": []
+  },
+  {
+    "path": "models/03_vision_language/UVLTrack",
+    "commit": "6ca34055c3447cd69b032eeb0f7cf6af6c9f3728",
+    "remote": "https://github.com/OpenSpaceAI/UVLTrack.git",
+    "licenses": [
+      "models/03_vision_language/UVLTrack/LICENSE"
+    ]
+  },
+  {
+    "path": "models/04_foundation/SAM2.1",
+    "commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "remote": "https://github.com/facebookresearch/sam2.git",
+    "licenses": [
+      "models/04_foundation/SAM2.1/LICENSE",
+      "models/04_foundation/SAM2.1/LICENSE_cctorch"
+    ]
+  },
+  {
+    "path": "models/04_foundation/SAM2Long",
+    "commit": "d70b50a7936fec55af201244ecde3d4433aff943",
+    "remote": "https://github.com/Mark12Ding/SAM2Long.git",
+    "licenses": [
+      "models/04_foundation/SAM2Long/LICENSE.txt"
+    ]
+  },
+  {
+    "path": "models/04_foundation/SAM3.1",
+    "commit": "2345a4ad109ac29c569da749c91d84f10dc08c40",
+    "remote": "https://github.com/facebookresearch/sam3.git",
+    "licenses": [
+      "models/04_foundation/SAM3.1/LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/LETrack",
+    "commit": "61509ab273090c637703a31f9518e17f59f62c63",
+    "remote": "https://github.com/GXNU-ZhongLab/LETrack.git",
+    "local_adaptation": false,
+    "licenses": []
+  },
+  {
+    "path": "models/01_visual/MCITrack_GASA",
+    "commit": "e667193eaec4c8a73d4bdd856a662aecdb844b43",
+    "remote": "https://github.com/kangben258/MCITrack.git",
+    "local_adaptation": true,
+    "licenses": []
+  },
+  {
+    "path": "models/01_visual/ODTrack_GASA",
+    "commit": "88c0a8e4b50faa8fe4e087f1f4b634dc78b6911d",
+    "remote": "https://github.com/GXNU-ZhongLab/ODTrack.git",
+    "local_adaptation": true,
+    "licenses": [
+      "LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/ORTrack_GASA",
+    "commit": "ede2ed47f566b07f70fd5d81630597e05a54e96f",
+    "remote": "https://github.com/wuyou3474/ORTrack.git",
+    "local_adaptation": true,
+    "licenses": [
+      "LICENSE"
+    ]
+  },
+  {
+    "path": "models/01_visual/PUTrack",
+    "commit": "33b5e12586216b7fd0e95d255bd01ba44cbec759",
+    "remote": "https://github.com/botaoye/OSTrack.git",
+    "local_adaptation": true,
+    "licenses": [
+      "LICENSE"
+    ]
+  }
+]

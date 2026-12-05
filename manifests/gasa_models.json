@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scope": "Independent GASA search adapters; use their own runner, not source-planar-v1 baseline factories.",
+  "configuration": {
+    "laps": "latitude_adaptive",
+    "epsilon": 0.2,
+    "alpha_max": 1.25,
+    "sasc": "periodic_bilinear"
+  },
+  "models": [
+    {
+      "name": "MCITrack_GASA",
+      "category": "01_visual",
+      "path": "models/01_visual/MCITrack_GASA",
+      "base_model": "MCITrack",
+      "base_commit": "e667193eaec4c8a73d4bdd856a662aecdb844b43",
+      "factory": "gasa.factory:build_tracker",
+      "runner": "gasa.run_benchmark",
+      "variant": "mcitrack_b224",
+      "config": "models/01_visual/MCITrack_GASA/configs/gasa/default.json",
+      "pretrained_checkpoint": "checkpoints_pretrained/MCITrack/MCITRACK_ep0300.pth.tar",
+      "zero_shot_results": "results/GASA_othermodel/MCITrack_GASA",
+      "trained_results": null,
+      "trained_checkpoint": null,
+      "network_modified": false,
+      "checkpoint_load": "strict=True",
+      "training_required": false
+    },
+    {
+      "name": "ODTrack_GASA",
+      "category": "01_visual",
+      "path": "models/01_visual/ODTrack_GASA",
+      "base_model": "ODTrack",
+      "base_commit": "88c0a8e4b50faa8fe4e087f1f4b634dc78b6911d",
+      "factory": "gasa.factory:build_tracker",
+      "runner": "gasa.run_benchmark",
+      "variant": "baseline",
+      "config": "models/01_visual/ODTrack_GASA/configs/gasa/default.json",
+      "pretrained_checkpoint": "checkpoints_pretrained/ODTrack/ODTrack_ep0300.pth.tar",
+      "zero_shot_results": "results/GASA_othermodel/ODTrack_GASA",
+      "trained_results": null,
+      "trained_checkpoint": null,
+      "network_modified": false,
+      "checkpoint_load": "strict=True",
+      "training_required": false
+    },
+    {
+      "name": "ORTrack_GASA",
+      "category": "01_visual",
+      "path": "models/01_visual/ORTrack_GASA",
+      "base_model": "ORTrack",
+      "base_commit": "ede2ed47f566b07f70fd5d81630597e05a54e96f",
+      "factory": "gasa.factory:build_tracker",
+      "runner": "gasa.run_benchmark",
+      "variant": "deit_tiny_patch16_224",
+      "config": "models/01_visual/ORTrack_GASA/configs/gasa/default.json",
+      "pretrained_checkpoint": "checkpoints_pretrained/ORTrack/ORTrack_ep0300.pth.tar",
+      "zero_shot_results": "results/GASA_othermodel/ORTrack_GASA",
+      "trained_results": "results/GASA_othermodel/z_trained_final/ORTrack_GASA",
+      "trained_checkpoint": "results/z_train_final/trained/ORTrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/ortrack/deit_tiny_patch16_224/ORTrack_ep0090.pth.tar",
+      "network_modified": false,
+      "checkpoint_load": "strict=True",
+      "training_required": false
+    }
+  ],
+  "dutrack_reused_results": [
+    "results/GASA/zero_shot_final/DUTrack_GASA",
+    "results/GASA/z_trained_final/DUTrack_GASA"
+  ],
+  "dutrack_note": "Existing zero-shot uses alpha_max=1.5; trained uses 1.25. Preserve these existing results as requested."
+}

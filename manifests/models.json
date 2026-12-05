@@ -1,0 +1,307 @@
+{
+  "verified_date": "2026-09-21",
+  "interface_alignment_date": "2026-10-02",
+  "interface_registry": "configs/model_interfaces.json",
+  "interface_note": "Protocol-approved modes are stricter than upstream native modes; see docs/MODEL_INTERFACE_ALIGNMENT.md.",
+  "models": [
+    {
+      "name": "DTPTrack",
+      "category": "01_visual",
+      "repository": "https://github.com/NorahGreen/DTPTrack.git",
+      "path": "models/01_visual/DTPTrack",
+      "publication": "CVPR 2026",
+      "source": "https://arxiv.org/abs/2604.02654",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "upstream_only",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "ORTrack",
+      "category": "01_visual",
+      "repository": "https://github.com/wuyou3474/ORTrack.git",
+      "path": "models/01_visual/ORTrack",
+      "publication": "CVPR 2025",
+      "source": "https://arxiv.org/abs/2504.09228",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "upstream_only",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "OSTrack",
+      "category": "01_visual",
+      "repository": "https://github.com/botaoye/OSTrack.git",
+      "path": "models/01_visual/OSTrack",
+      "publication": "ECCV 2022",
+      "source": "https://arxiv.org/abs/2203.11991",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "input_reference_available",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "SGLATrack",
+      "category": "01_visual",
+      "repository": "https://github.com/GXNU-ZhongLab/SGLATrack.git",
+      "path": "models/01_visual/SGLATrack",
+      "publication": "CVPR 2025",
+      "source": "https://openaccess.thecvf.com/content/CVPR2025/html/Xue_Similarity-Guided_Layer-Adaptive_Vision_Transformer_for_UAV_Tracking_CVPR_2025_paper.html",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "native_inference_verified",
+      "weights_status": "public_tracker_downloaded",
+      "inference_verified": true,
+      "upstream_modified": false
+    },
+    {
+      "name": "DUTrack",
+      "category": "03_vision_language",
+      "repository": "https://github.com/GXNU-ZhongLab/DUTrack.git",
+      "path": "models/03_vision_language/DUTrack",
+      "publication": "CVPR 2025",
+      "source": "https://arxiv.org/abs/2503.06621",
+      "status": "downloaded",
+      "native_modes": [
+        "vision+class"
+      ],
+      "input_note": "Released tracker uses info[init_bbox] and info[class], then generates text with BLIP. Arbitrary user language is not directly consumed by this entry; requires adaptation.",
+      "integration_status": "upstream_only",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "UETrack",
+      "category": "03_vision_language",
+      "repository": "https://github.com/kangben258/UETrack.git",
+      "path": "models/03_vision_language/UETrack",
+      "publication": "CVPR 2026",
+      "source": "https://github.com/kangben258/UETrack",
+      "status": "downloaded",
+      "native_modes": [
+        "vision",
+        "vl"
+      ],
+      "input_note": "lib/test/tracker/uetrack.py: init_bbox always required; init_nlp controlled by USE_NLP. Unified sensor tracking does not imply NL-only grounding.",
+      "integration_status": "upstream_only",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "UVLTrack",
+      "category": "03_vision_language",
+      "repository": "https://github.com/OpenSpaceAI/UVLTrack.git",
+      "path": "models/03_vision_language/UVLTrack",
+      "publication": "AAAI 2024",
+      "source": "https://arxiv.org/abs/2401.11228",
+      "status": "downloaded",
+      "native_modes": [
+        "vision",
+        "language",
+        "vl"
+      ],
+      "input_note": "lib/test/tracker/uvltrack.py: TEST.MODE = BBOX / NL / NLBBOX; info keys are init_bbox and language.",
+      "integration_status": "input_reference_available",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "SAM2.1",
+      "category": "04_foundation",
+      "repository": "https://github.com/facebookresearch/sam2.git",
+      "path": "models/04_foundation/SAM2.1",
+      "publication": "ICLR 2025 (SAM 2 paper)",
+      "source": "https://github.com/facebookresearch/sam2",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "Official sam2 code includes SAM 2.1 configs/checkpoint references; no native text prompt.",
+      "integration_status": "input_reference_available",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "sparse_checkout": [
+        "/*",
+        "!*.mp4",
+        "!*.jpg",
+        "!*.jpeg",
+        "!*.png",
+        "!*.gif",
+        "!*.ipynb"
+      ],
+      "upstream_modified": false
+    },
+    {
+      "name": "SAM2Long",
+      "category": "04_foundation",
+      "repository": "https://github.com/Mark12Ding/SAM2Long.git",
+      "path": "models/04_foundation/SAM2Long",
+      "publication": "ICCV 2025",
+      "source": "https://arxiv.org/abs/2410.16268",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "SAM2Long has its own sam2 namespace; separate environment required. Use SAM 2.1 checkpoint with matching config.",
+      "integration_status": "upstream_only",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "upstream_modified": false
+    },
+    {
+      "name": "SAM3.1",
+      "category": "04_foundation",
+      "repository": "https://github.com/facebookresearch/sam3.git",
+      "path": "models/04_foundation/SAM3.1",
+      "publication": "ICLR 2026 (user table; SAM 3 paper)",
+      "source": "https://github.com/facebookresearch/sam3/blob/main/RELEASE_SAM3p1.md",
+      "status": "downloaded",
+      "native_modes": [
+        "vision",
+        "language",
+        "vl"
+      ],
+      "input_note": "Use the SAM 3 repository SAM 3.1 implementation/checkpoint. Text concept output may contain multiple instances; SOT target selection needs a fixed protocol.",
+      "integration_status": "upstream_only",
+      "weights_status": "not_prepared",
+      "inference_verified": false,
+      "sparse_checkout": [
+        "/*",
+        "!*.mp4",
+        "!*.jpg",
+        "!*.jpeg",
+        "!*.png",
+        "!*.gif",
+        "!*.ipynb"
+      ],
+      "upstream_modified": false
+    },
+    {
+      "name": "JointNLT",
+      "category": "02_language",
+      "repository": "https://github.com/lizhou-cs/JointNLT.git",
+      "path": "models/02_language/JointNLT",
+      "publication": "CVPR 2023",
+      "source": "https://github.com/lizhou-cs/JointNLT",
+      "status": "downloaded",
+      "native_modes": [
+        "language",
+        "vl"
+      ],
+      "input_note": "Full RGB frames + natural language; no ground-truth initialization box in language mode.",
+      "integration_status": "native_adapter",
+      "weights_status": "official_tracker_ready",
+      "inference_verified": true,
+      "upstream_modified": false
+    },
+    {
+      "name": "MVLM",
+      "category": "02_language",
+      "repository": "https://github.com/inha-vllab/MVLM.git",
+      "path": "models/02_language/MVLM",
+      "publication": "CVPR 2026",
+      "source": "https://github.com/inha-vllab/MVLM",
+      "status": "downloaded",
+      "native_modes": [
+        "language",
+        "vl"
+      ],
+      "input_note": "Full RGB frames + natural language; no ground-truth initialization box in language mode.",
+      "integration_status": "native_adapter",
+      "weights_status": "official_tracker_ready",
+      "inference_verified": true,
+      "upstream_modified": false
+    },
+    {
+      "name": "ODTrack",
+      "category": "01_visual",
+      "repository": "https://github.com/GXNU-ZhongLab/ODTrack.git",
+      "path": "models/01_visual/ODTrack",
+      "publication": "AAAI 2024",
+      "source": "https://github.com/GXNU-ZhongLab/ODTrack",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "native_inference_verified",
+      "weights_status": "public_tracker_downloaded",
+      "inference_verified": true,
+      "upstream_modified": false
+    },
+    {
+      "name": "MCITrack",
+      "category": "01_visual",
+      "repository": "https://github.com/kangben258/MCITrack.git",
+      "path": "models/01_visual/MCITrack",
+      "publication": "AAAI 2025",
+      "source": "https://github.com/kangben258/MCITrack",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "native_inference_verified",
+      "weights_status": "public_tracker_downloaded",
+      "inference_verified": true,
+      "upstream_modified": false
+    },
+    {
+      "name": "MambaLCT",
+      "category": "01_visual",
+      "repository": "https://github.com/GXNU-ZhongLab/MambaLCT.git",
+      "path": "models/01_visual/MambaLCT",
+      "publication": "AAAI 2025",
+      "source": "https://github.com/GXNU-ZhongLab/MambaLCT",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame + init_bbox xywh; subsequent RGB frames.",
+      "integration_status": "native_inference_verified",
+      "weights_status": "public_tracker_downloaded",
+      "inference_verified": true,
+      "upstream_modified": true
+    },
+    {
+      "name": "LETrack",
+      "category": "01_visual",
+      "repository": "https://github.com/GXNU-ZhongLab/LETrack.git",
+      "path": "models/01_visual/LETrack",
+      "publication": "CVPR 2026",
+      "source": "https://github.com/GXNU-ZhongLab/LETrack",
+      "status": "downloaded",
+      "native_modes": [
+        "vision"
+      ],
+      "input_note": "First RGB frame with init_bbox xywh; subsequent RGB frames; native temporal history preserved.",
+      "integration_status": "native_inference_verified",
+      "weights_status": "public_tracker_downloaded",
+      "inference_verified": true,
+      "upstream_modified": false,
+      "verification": "reports/visual_pretrained_smoke/LETrack.json",
+      "complete_test_results": "results/zero-shot_final/01_visual/LETrack"
+    }
+  ]
+}

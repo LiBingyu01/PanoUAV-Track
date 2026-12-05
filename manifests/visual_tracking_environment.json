@@ -1,0 +1,22 @@
+{
+  "python": "Python 3.11.15",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "timm": "0.6.13",
+    "transformers": "4.37.2",
+    "tokenizers": "0.15.2",
+    "mamba-ssm": "1.1.1",
+    "causal-conv1d": "1.4.0",
+    "lmdb": "1.7.5",
+    "numpy": "2.2.6",
+    "einops": "0.8.2",
+    "triton": "3.2.0",
+    "easydict": "1.13",
+    "opencv-python": "5.0.0.93",
+    "ninja": "1.13.0"
+  },
+  "vim_commit": "dd0358ad1e42701f22afbefa0717cc8825cf9f45",
+  "base_environment": "system-site-packages: /root/miniconda3/envs/thinkcot",
+  "venv": ".venvs/visual_tracking"
+}

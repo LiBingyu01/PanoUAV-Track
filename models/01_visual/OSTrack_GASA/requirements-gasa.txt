@@ -1,0 +1,2 @@
+# Use the existing OSTrack runtime. Additional dependency for the official S5 tools:
+shapely>=2,<3

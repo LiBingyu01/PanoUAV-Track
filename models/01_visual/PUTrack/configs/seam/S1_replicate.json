@@ -1,0 +1,16 @@
+{
+  "laps": {
+    "enabled": false,
+    "strategy": "latitude_adaptive",
+    "fixed_alpha": 1.25,
+    "alpha_max": 1.5,
+    "epsilon": 0.2
+  },
+  "sasc": {
+    "enabled": true,
+    "method": "replicate",
+    "dual_psr_margin": 0.0,
+    "dual_min_support": 0.5,
+    "bfov_projection": "auto"
+  }
+}

@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+.venv-*/
+.cache/
+
+# The dataset, checkpoints, and generated runs are downloaded or created by the user.
+data/*
+!data/README.md
+checkpoints/*
+!checkpoints/README.md
+checkpoints_pretrained/
+results/*
+!results/README.md
+runs/
+logs/
+
+# Native build products and downloaded archives.
+*.part
+*.aria2
+*.pth
+*.pt
+*.tar
+*.bin
+*.safetensors
+*.zip

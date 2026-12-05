@@ -1,0 +1,35 @@
+{
+  "dataset": "PanoUAV-Track",
+  "data_root": "/lby_data01/zhaozy/lby/PanoUAV-Track/data/final",
+  "split_layout": "<split>/<domain>/{sequences,annotations}/<sequence>",
+  "sequence_type": "single_rgb_target",
+  "bbox_format": "xywh",
+  "coordinate_origin": 0,
+  "modes": {
+    "vision": {
+      "first_frame_bbox": true,
+      "language": false
+    },
+    "language": {
+      "first_frame_bbox": false,
+      "language": true
+    },
+    "vl": {
+      "first_frame_bbox": true,
+      "language": true
+    }
+  },
+  "tracking_ground_truth_access": false,
+  "runner_task_policy": "predict receives a prompt-only task without ground_truth; language mode also removes init_bbox",
+  "metrics_status": "implemented",
+  "iou_geometry": "circular segment-union IoU; both GT and prediction may cross the ERP seam",
+  "normalized_precision_definition": "AUC of precision over circular normalized center error thresholds [0, 0.5], reported as percent",
+  "angular_threshold_degrees": 3.0,
+  "include_first_frame_in_tracking_metrics": false,
+  "visibility_policy": "exclude frames without a visible GT segment; no GT resets",
+  "missing_prediction_policy": "count every missing prediction on a visible GT frame as failure for AUC, PNorm and PAng",
+  "aggregation": "target-trajectory macro average; FPS is all measured predictions / measured_seconds",
+  "grounding_success": "language-mode initialization-frame circular IoU >= 0.5; vision/V-L known-box initialization is N/A",
+  "in_domain_training_protocol": "train split for optimization, val split for model selection, best checkpoint once on test",
+  "model_inference_protocol": "source-planar-v1 (see docs/NATIVE_SOURCE_EVALUATION.md); scoring definitions below are unchanged"
+}

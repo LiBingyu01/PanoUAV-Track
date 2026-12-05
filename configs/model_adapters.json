@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "common_contract": {
+    "factory_signature": "factory(context, task) | factory(context) | factory()",
+    "frame_output": "target_bbox or bbox or segments in original ERP xywh",
+    "sequence_output": "list of frame outputs or {'boxes': list}",
+    "foundation_output": "one ordinary AABB over all foreground pixels of the single tracked instance",
+    "training": "upstream training with unmodified frames and planar annotations; no target centering or panorama losses",
+    "seam_policy": "source-planar-v1: full original frames, one planar envelope of visible initial GT, native cropping/padding/state, no periodic output correction; circular GT metrics only.",
+    "sam_policy": "SAM2.1, SAM2Long, SAM3.1 are inference-only"
+  },
+  "models": {
+    "DTPTrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "trackit_frame",
+      "default_mode": "vision",
+      "weight_notes": "DINOv2 backbone is linked; the native Trackit tracker factory must load the DTPTrack checkpoint/config in its own environment.",
+      "weight_links": [
+        "https://github.com/NorahGreen/DTPTrack",
+        "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth"
+      ]
+    },
+    "ORTrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "DeiT Tiny backbone is linked at the native pretrained_models path.",
+      "weight_links": [
+        "https://github.com/wuyou3474/ORTrack",
+        "https://dl.fbaipublicfiles.com/deit/deit_tiny_patch16_224-a1311bcf.pth"
+      ]
+    },
+    "OSTrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "MAE ViT-B backbone is linked; the native OSTrack tracker checkpoint must be selected by its upstream parameter config.",
+      "weight_links": [
+        "https://github.com/botaoye/OSTrack",
+        "https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth"
+      ]
+    },
+    "SGLATrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "Representative public full tracker in checkpoints_pretrained/SGLATrack; native strict load and source-planar-v1. See docs/VISUAL_PRETRAINED_ADAPTATION.md.",
+      "weight_links": [
+        "https://github.com/GXNU-ZhongLab/SGLATrack",
+        "https://drive.google.com/file/d/1drpP3afnTmAj4iASG-o300j0_NLiX1-d/view"
+      ]
+    },
+    "DUTrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "DUTrack_Pretrained_256_full.pth.tar, BERT cased, and BLIP base are installed. Native prompt is bbox+category; V-L mode preserves class-to-BLIP behavior rather than replacing it with caption.",
+      "weight_links": [
+        "https://github.com/GXNU-ZhongLab/DUTrack",
+        "https://drive.google.com/drive/folders/15g87STgG4ZWr6ZTnKJdGL3Z-gwG0SVL8",
+        "https://huggingface.co/google-bert/bert-base-cased",
+        "https://huggingface.co/Salesforce/blip-image-captioning-base"
+      ]
+    },
+    "UETrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vl",
+      "weight_notes": "CLIP ViT-L, Fast-iTPN-Tiny, and SUTRACK teacher are installed; V-L explicitly enables native NLP flags and maps PanoUAV to task index 1.",
+      "weight_links": [
+        "https://github.com/kangben258/UETrack",
+        "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt",
+        "https://huggingface.co/kangben258/UETrack"
+      ]
+    },
+    "UVLTrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vl",
+      "weight_notes": "MAE ViT-B and BERT uncased dependencies are linked. Native modes are BBOX/NL/NLBBOX.",
+      "weight_links": [
+        "https://github.com/OpenSpaceAI/UVLTrack",
+        "https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth",
+        "https://huggingface.co/google-bert/bert-base-uncased"
+      ]
+    },
+    "SAM2.1": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "sam_video",
+      "default_mode": "vision",
+      "inference_only": true,
+      "weight_notes": "SAM2.1 Hiera-Large is shared and linked. The predictor factory must convert masks to one planar AABB.",
+      "weight_links": [
+        "https://github.com/facebookresearch/sam2",
+        "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt"
+      ]
+    },
+    "SAM2Long": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "sam2long_video",
+      "default_mode": "vision",
+      "inference_only": true,
+      "weight_notes": "Uses the isolated SAM2Long package namespace with the shared SAM2.1 Hiera-Large checkpoint.",
+      "weight_links": [
+        "https://github.com/Mark12Ding/SAM2Long",
+        "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt"
+      ]
+    },
+    "SAM3.1": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "sam3_video",
+      "default_mode": "vision",
+      "inference_only": true,
+      "weight_notes": "sam3.1_multiplex.pt and config.json are installed. The predictor factory must select the prompted object without reading future GT.",
+      "weight_links": [
+        "https://github.com/facebookresearch/sam3",
+        "https://huggingface.co/facebook/sam3.1"
+      ]
+    },
+    "JointNLT": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "language",
+      "weight_notes": "Official released tracker weights in checkpoints_pretrained/JointNLT; zero-shot language-only evaluation on final_V2.",
+      "weight_links": [
+        "https://github.com/lizhou-cs/JointNLT"
+      ]
+    },
+    "MVLM": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "language",
+      "weight_notes": "Official released tracker weights in checkpoints_pretrained/MVLM; zero-shot language-only evaluation on final_V2.",
+      "weight_links": [
+        "https://github.com/inha-vllab/MVLM"
+      ]
+    },
+    "ODTrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "Representative public full tracker in checkpoints_pretrained/ODTrack; native strict load and source-planar-v1. See docs/VISUAL_PRETRAINED_ADAPTATION.md.",
+      "weight_links": [
+        "https://github.com/GXNU-ZhongLab/ODTrack",
+        "https://drive.google.com/file/d/1JqhVniyHjFqqxzAqDq3oz444gMdJId1m/view"
+      ]
+    },
+    "MCITrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "Representative public full tracker in checkpoints_pretrained/MCITrack; native strict load and source-planar-v1. See docs/VISUAL_PRETRAINED_ADAPTATION.md.",
+      "weight_links": [
+        "https://github.com/kangben258/MCITrack",
+        "https://drive.google.com/file/d/1F179L7zP2v8dj8at6c-agXo1fQjQEFt8/view"
+      ]
+    },
+    "MambaLCT": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "Representative public full tracker in checkpoints_pretrained/MambaLCT; native strict load and source-planar-v1. See docs/VISUAL_PRETRAINED_ADAPTATION.md.",
+      "weight_links": [
+        "https://github.com/GXNU-ZhongLab/MambaLCT",
+        "https://drive.google.com/file/d/16n0mHOZAQNxntyvSuhEo6G6P8z7UK8sy/view"
+      ]
+    },
+    "LETrack": {
+      "adapter_module": "pano_track.adapters.models:build_model_adapter",
+      "adapter_kind": "frame_tracker",
+      "default_mode": "vision",
+      "weight_notes": "Official complete tracker LETrack_ep0298.pth.tar; strict native load, baseline_WOCE, source-planar-v1.",
+      "weight_links": [
+        "https://github.com/GXNU-ZhongLab/LETrack",
+        "https://drive.google.com/file/d/1Z5SAjqks4l6GYzlV0d3wwZMAt5ciSW3j/view"
+      ]
+    }
+  }
+}

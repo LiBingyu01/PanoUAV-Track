@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "models": {
+    "ODTrack": {
+      "repository": "https://github.com/GXNU-ZhongLab/ODTrack",
+      "variant": "baseline",
+      "file": "ODTrack_ep0300.pth.tar",
+      "drive_id": "1JqhVniyHjFqqxzAqDq3oz444gMdJId1m",
+      "bytes": 371402523,
+      "sha256": "2fba6ddeb826014ac0bb871623406d16c3a162afbf09accb49312b526c21068e"
+    },
+    "SGLATrack": {
+      "repository": "https://github.com/GXNU-ZhongLab/SGLATrack",
+      "variant": "deit_distilled",
+      "file": "sglatrack_ep0297.pth.tar",
+      "drive_id": "1drpP3afnTmAj4iASG-o300j0_NLiX1-d",
+      "bytes": 100848881,
+      "sha256": "88447c7724704edaf03488f519d3e300385fef05c2f1fac02fe22f7941cf334e"
+    },
+    "MCITrack": {
+      "repository": "https://github.com/kangben258/MCITrack",
+      "variant": "mcitrack_b224",
+      "file": "MCITRACK_ep0300.pth.tar",
+      "drive_id": "1F179L7zP2v8dj8at6c-agXo1fQjQEFt8",
+      "bytes": 428943566,
+      "sha256": "6f28f9425fe6e7b52eca4d1d9adc7a59aa51558a21be300f4f456aebbd4eb2d9"
+    },
+    "MambaLCT": {
+      "repository": "https://github.com/GXNU-ZhongLab/MambaLCT",
+      "variant": "baseline_256",
+      "file": "MambaLCT_ep0280.pth.tar",
+      "drive_id": "16n0mHOZAQNxntyvSuhEo6G6P8z7UK8sy",
+      "bytes": 874575115,
+      "sha256": "cdfcee5c866a42ef6e41fb9f56835744fa80dfc6797990d0edb81fc89144fc9d"
+    },
+    "LETrack": {
+      "repository": "https://github.com/GXNU-ZhongLab/LETrack",
+      "variant": "baseline_WOCE",
+      "file": "LETrack_ep0298.pth.tar",
+      "archive_drive_id": "1Z5SAjqks4l6GYzlV0d3wwZMAt5ciSW3j",
+      "archive_file": "checkpoints.zip",
+      "archive_member": "checkpoints/train/letrack/baseline_WOCE/LETrack_ep0298.pth.tar",
+      "archive_bytes": 89045451,
+      "archive_sha256": "032e098c35a09b19a80f75401dc9fb8ff0b78fe1bb91f0e1c5afa1f6a1ced335",
+      "bytes": 98228929,
+      "sha256": "46018fdade00ab3805afb232d3b606cdb92699fee152418e2fe51cdafaefa226"
+    }
+  }
+}

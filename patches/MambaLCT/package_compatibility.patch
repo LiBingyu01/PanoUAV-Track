@@ -1,0 +1,36 @@
+diff --git a/lib/models/mambalct/mamba.py b/lib/models/mambalct/mamba.py
+index 790279a..2799716 100644
+--- a/lib/models/mambalct/mamba.py
++++ b/lib/models/mambalct/mamba.py
+@@ -20,13 +20,13 @@ from collections import namedtuple
+ 
+ from mamba_ssm.modules.mamba_simple import Mamba
+ 
+-from rope import *
++from .rope import *
+ import random
+ 
+ try:
+     from mamba_ssm.ops.triton.layernorm import RMSNorm, layer_norm_fn, rms_norm_fn
+ except ImportError:
+-    RMSNorm, layer_norm_fn, rms_norm_fn = None, None, None
++    from mamba_ssm.ops.triton.layer_norm import RMSNorm, layer_norm_fn, rms_norm_fn
+ 
+ 
+ # __all__ = [
+@@ -160,7 +160,7 @@ def create_block(
+     if ssm_cfg is None:
+         ssm_cfg = {}
+     factory_kwargs = {"device": device, "dtype": dtype}
+-    mixer_cls = partial(Mamba, layer_idx=layer_idx, bimamba_type=bimamba_type, if_devide_out=if_devide_out,
++    mixer_cls = partial(Mamba, layer_idx=layer_idx, bimamba_type=bimamba_type, if_divide_out=if_devide_out,
+                         init_layer_scale=init_layer_scale, **ssm_cfg, **factory_kwargs)
+     norm_cls = partial(
+         nn.LayerNorm if not rms_norm else RMSNorm, eps=norm_epsilon, **factory_kwargs
+@@ -462,4 +462,4 @@ if __name__ == "__main__":
+     print("ok")
+ 
+ # cp -rf mamba-1p1p1/mamba_ssm /home/lxh/anaconda3/envs/ostrack_mamba/lib/python3.8/site-packages
+-# cp -rf /home/local_data/lxh/work2/Vim-main/causal-conv1d/causal_conv1d /home/lxh/anaconda3/envs/ostrack_mamba/lib/python3.8/site-packages
+\ No newline at end of file
++# cp -rf /home/local_data/lxh/work2/Vim-main/causal-conv1d/causal_conv1d /home/lxh/anaconda3/envs/ostrack_mamba/lib/python3.8/site-packages

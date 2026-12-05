@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": "kkk2026/PanoUAV-Track",
+  "repositories": {
+    "OtherModel_noft": "https://huggingface.co/kkk2026/PanoUAV-Track_OtherModel_noft",
+    "PUTrack": "https://huggingface.co/kkk2026/PanoUAV-Track_PUTrack",
+    "OtherModel_ft": "https://huggingface.co/kkk2026/PanoUAV-Track_OtherModel_ft"
+  },
+  "weights": [
+    {"model": "DUTrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/DUTrack/DUTrack_ep0045.pth.tar", "target": "DUTrack/DUTrack_ep0045.pth.tar", "variant": "dutrack_256_full"},
+    {"model": "JointNLT", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/JointNLT/JointNLT_ep0300.pth.tar", "target": "JointNLT/JointNLT_ep0300.pth.tar", "variant": "swin_b_ep300"},
+    {"model": "LETrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/LETrack/LETrack_ep0298.pth.tar", "target": "LETrack/LETrack_ep0298.pth.tar", "variant": "baseline_WOCE"},
+    {"model": "MCITrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/MCITrack/MCITRACK_ep0300.pth.tar", "target": "MCITrack/MCITRACK_ep0300.pth.tar", "variant": "mcitrack_b224"},
+    {"model": "MVLM", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/MVLM/MVLM_TF.pth.tar", "target": "MVLM/MVLM_TF.pth.tar", "variant": "mvlm_TF"},
+    {"model": "MambaLCT", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/MambaLCT/MambaLCT_ep0280.pth.tar", "target": "MambaLCT/MambaLCT_ep0280.pth.tar", "variant": "baseline_256"},
+    {"model": "ODTrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/ODTrack/ODTrack_ep0300.pth.tar", "target": "ODTrack/ODTrack_ep0300.pth.tar", "variant": "baseline"},
+    {"model": "ORTrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/ORTrack/ORTrack_ep0300.pth.tar", "target": "ORTrack/ORTrack_ep0300.pth.tar", "variant": "deit_tiny_patch16_224"},
+    {"model": "OSTrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/OSTrack/OSTrack_ep0300.pth.tar", "target": "OSTrack/OSTrack_ep0300.pth.tar", "variant": "vitb_256_mae_ce_32x4_ep300"},
+    {"model": "SGLATrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/SGLATrack/sglatrack_ep0297.pth.tar", "target": "SGLATrack/sglatrack_ep0297.pth.tar", "variant": "deit_distilled"},
+    {"model": "UETrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/UETrack/uetrack_base.tar", "target": "UETrack/uetrack_base.tar", "variant": "uetrack_base"},
+    {"model": "UVLTrack", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/UVLTrack/UVLTrack_ep0300.pth.tar", "target": "UVLTrack/UVLTrack_ep0300.pth.tar", "variant": "baseline_base"},
+    {"model": "SAM2.1", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints_pretrained/SAM2.1/../SAM2.1/sam2.1_hiera_large.pt", "target": "SAM2/sam2.1_hiera_large.pt", "variant": "sam2.1_hiera_large", "source_override": "checkpoints/shared/sam2/sam2.1_hiera_large.pt"},
+    {"model": "SAM2Long", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints/shared/sam2/sam2.1_hiera_large.pt", "target": "SAM2Long/sam2.1_hiera_large.pt", "variant": "sam2.1_hiera_large"},
+    {"model": "SAM3.1", "regime": "zero_shot", "repo": "OtherModel_noft", "source": "checkpoints/SAM3.1/checkpoints/sam3.1/sam3.1_multiplex.pt", "target": "SAM3.1/sam3.1_multiplex.pt", "variant": "sam3.1_multiplex"},
+
+    {"model": "PUTrack", "regime": "zero_shot", "repo": "PUTrack", "source": "checkpoints_pretrained/OSTrack/OSTrack_ep0300.pth.tar", "target": "PUTrack/zero_shot/OSTrack_ep0300.pth.tar", "variant": "vitb_256_mae_ce_32x4_ep300", "note": "The zero-shot PUTrack run uses the released OSTrack tracker checkpoint."},
+    {"model": "PUTrack", "regime": "fine_tuned", "repo": "PUTrack", "source": "results/z_train_final/trained/OSTrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/ostrack/vitb_256_mae_ce_32x4_ep300/OSTrack_ep0095.pth.tar", "target": "PUTrack/fine_tuned/PUTrack_ep0095.pth.tar", "variant": "vitb_256_mae_ce_32x4_ep300", "note": "Validation-selected epoch 95 checkpoint used by the in-domain PUTrack result."},
+
+    {"model": "DTPTrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/DTPTrack/source_planar_encoder_init_100ep/train/checkpoint/epoch_099/model.safetensors", "target": "DTPTrack/DTPTrack_epoch_099.safetensors", "variant": "Base"},
+    {"model": "DUTrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/DUTrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/dutrack/dutrack_256_full/DUTrack_ep0100.pth.tar", "target": "DUTrack/DUTrack_ep0100.pth.tar", "variant": "dutrack_256_full"},
+    {"model": "JointNLT", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/JointNLT/source_planar_encoder_init_100ep/native_train/checkpoints/train/jointnlt/swin_b_ep300/JointNLT_ep0100.pth.tar", "target": "JointNLT/JointNLT_ep0100.pth.tar", "variant": "swin_b_ep300"},
+    {"model": "MVLM", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/MVLM/source_planar_encoder_init_100ep/native_train/checkpoints/train/mvlm/mvlm_TF/MVLM_ep0100.pth.tar", "target": "MVLM/MVLM_ep0100.pth.tar", "variant": "mvlm_TF"},
+    {"model": "ORTrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/ORTrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/ortrack/deit_tiny_patch16_224/ORTrack_ep0090.pth.tar", "target": "ORTrack/ORTrack_ep0090.pth.tar", "variant": "deit_tiny_patch16_224"},
+    {"model": "OSTrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/OSTrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/ostrack/vitb_256_mae_ce_32x4_ep300/OSTrack_ep0095.pth.tar", "target": "OSTrack/OSTrack_ep0095.pth.tar", "variant": "vitb_256_mae_ce_32x4_ep300"},
+    {"model": "SGLATrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/SGLATrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/sglatrack/deit_distilled/sglatrack_ep0100.pth.tar", "target": "SGLATrack/sglatrack_ep0100.pth.tar", "variant": "deit_distilled"},
+    {"model": "UETrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/UETrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/uetrack/uetrack_base/UETrack_ep0100.pth.tar", "target": "UETrack/UETrack_ep0100.pth.tar", "variant": "uetrack_base"},
+    {"model": "UVLTrack", "regime": "fine_tuned", "repo": "OtherModel_ft", "source": "results/z_train_final/trained/UVLTrack/source_planar_encoder_init_100ep/native_train/checkpoints/train/uvltrack/baseline_base/UVLTrack_ep0100.pth.tar", "target": "UVLTrack/UVLTrack_ep0100.pth.tar", "variant": "baseline_base"}
+  ]
+}

@@ -1,0 +1,5 @@
+# Only the common data tools. Install each upstream model in its own environment.
+numpy>=1.21
+Pillow>=9.0
+huggingface_hub>=0.20
+gdown>=5.0

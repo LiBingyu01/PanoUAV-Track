@@ -1,0 +1,16 @@
+{
+  "laps": {
+    "enabled": true,
+    "strategy": "fixed",
+    "fixed_alpha": 1.3,
+    "alpha_max": 1.5,
+    "epsilon": 0.2
+  },
+  "sasc": {
+    "enabled": true,
+    "method": "periodic_bilinear",
+    "dual_psr_margin": 0.0,
+    "dual_min_support": 0.5,
+    "bfov_projection": "auto"
+  }
+}
